@@ -10,6 +10,26 @@
   letter-spacing: -0.035em;
 }
 
+/* Links to the other language versions */
+.lang-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.lang-nav a,
+.lang-nav span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.lang-nav span {
+  color: var(--muted);
+}
+
 .visually-hidden {
   position: absolute !important;
   width: 1px;

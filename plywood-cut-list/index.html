@@ -6,21 +6,259 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Free Plywood Cut List Calculator (4×8 and 5×5 sheets) · MubarakLab</title>
-  <meta name="description" content="Free plywood cut list calculator that runs in your browser. Enter up to 20 parts, set the saw kerf, and get printable sheet layouts for 4×8 or 5×5 sheets with waste % and offcut sizes.">
+  <meta name="description" content="Free plywood cut list calculator that runs in your browser. Enter up to 20 different parts, set the saw kerf, and get printable sheet layouts for 4×8 or 5×5 sheets with waste % and offcut sizes.">
   <meta name="color-scheme" content="light dark">
   <meta name="apple-itunes-app" content="app-id=6818040854">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MubarakLab">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Free Plywood Cut List Calculator">
-  <meta property="og:description" content="Lay out up to 20 parts on 4×8 or 5×5 plywood sheets with your saw kerf. Runs in your browser; nothing is uploaded.">
+  <meta property="og:description" content="Lay out up to 20 different parts on 4×8 or 5×5 plywood sheets with your saw kerf. Runs in your browser; nothing is uploaded.">
   <meta property="og:url" content="https://mubaraklabs.com/plywood-cut-list/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Free Plywood Cut List Calculator">
-  <meta name="twitter:description" content="Lay out up to 20 parts on 4×8 or 5×5 plywood sheets with your saw kerf. Runs in your browser; nothing is uploaded.">
+  <meta name="twitter:description" content="Lay out up to 20 different parts on 4×8 or 5×5 plywood sheets with your saw kerf. Runs in your browser; nothing is uploaded.">
   <link rel="canonical" href="https://mubaraklabs.com/plywood-cut-list/">
+  <link rel="alternate" hreflang="en" href="https://mubaraklabs.com/plywood-cut-list/">
+  <link rel="alternate" hreflang="es" href="https://mubaraklabs.com/es/lista-de-corte/">
+  <link rel="alternate" hreflang="pt-BR" href="https://mubaraklabs.com/pt-br/lista-de-corte/">
+  <link rel="alternate" hreflang="x-default" href="https://mubaraklabs.com/plywood-cut-list/">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="cut-list.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Plywood cut list calculator",
+  "url": "https://mubaraklabs.com/plywood-cut-list/",
+  "description": "A free cut list calculator for plywood, MDF and other sheet material. It lays out up to 20 different parts on one sheet size, counts the saw kerf and prints the layout. It runs in the browser and uploads nothing.",
+  "inLanguage": "en",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MubarakLab",
+    "url": "https://mubaraklabs.com/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this the best possible layout?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not necessarily. This page is a simple cut list optimizer: it tries a few dozen part orders and placement rules, keeps the layout that uses the fewest sheets, and shows it. That is a heuristic, not a guaranteed optimum, so a person or a slower search can sometimes do better."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the kerf counted?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every cut removes one kerf of material. Two neighbouring parts sit at least one kerf apart, and offcut sizes are what remains after that cut. A part that runs exactly to the sheet edge needs no kerf on that side. The page does not trim factory edges, so if your sheet edges are damaged, enter a slightly smaller sheet size."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can every layout be cut with a table saw or track saw?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The layouts are guillotine layouts: each cut runs straight across the piece it divides, edge to edge. That suits table saws, track saws and panel saws. The page does not give a cut order, so plan your first long cuts before you start."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it handle grain direction?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only in a simple way: turn off “Parts may turn 90°” and every part keeps its length along the sheet length. You cannot set grain part by part here."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it allow for edge banding?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Enter the size you will cut, before the banding goes on. For a 300 mm wide shelf with 1 mm banding on its front edge, enter 299 mm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my parts uploaded or saved anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The layout is calculated by JavaScript in this tab, and the page makes no network requests after it loads. Your last inputs are kept in this browser's local storage so they are there next time; clearing your browser data removes them."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/json" id="tool-strings">
+{
+  "page": {
+    "units": "in",
+    "preset": "4x8",
+    "example": {
+      "in": [
+        {
+          "label": "Side",
+          "length": "72",
+          "width": "11 1/4",
+          "qty": "2"
+        },
+        {
+          "label": "Shelf",
+          "length": "34 1/2",
+          "width": "11",
+          "qty": "4"
+        },
+        {
+          "label": "Top",
+          "length": "36",
+          "width": "12",
+          "qty": "1"
+        },
+        {
+          "label": "Toe kick",
+          "length": "34 1/2",
+          "width": "3",
+          "qty": "1"
+        }
+      ],
+      "mm": [
+        {
+          "label": "Side",
+          "length": "1830",
+          "width": "286",
+          "qty": "2"
+        },
+        {
+          "label": "Shelf",
+          "length": "876",
+          "width": "280",
+          "qty": "4"
+        },
+        {
+          "label": "Top",
+          "length": "914",
+          "width": "305",
+          "qty": "1"
+        },
+        {
+          "label": "Toe kick",
+          "length": "876",
+          "width": "76",
+          "qty": "1"
+        }
+      ]
+    }
+  },
+  "unitIn": "in",
+  "unitMm": "mm",
+  "rowCount": "({n} of {max})",
+  "partN": "Part {n}",
+  "fieldLabel": "Part {n} label",
+  "fieldLength": "Part {n} length",
+  "fieldWidth": "Part {n} width",
+  "fieldQty": "Part {n} quantity",
+  "removePart": "Remove part {n}",
+  "removePartNamed": "Remove part {n} ({label})",
+  "removedPart": "Removed part {n}.",
+  "removedPartNamed": "Removed part {n} ({label}).",
+  "switchedMm": "Switched to millimetres. Part sizes were rounded to the nearest {step} mm.",
+  "switchedIn": "Switched to inches. Part sizes were rounded to the nearest 1/16 in.",
+  "exampleLoaded": "Loaded the bookcase example.",
+  "cleared": "Cleared the parts list.",
+  "errSheet": "Enter a sheet length and width.",
+  "errKerf": "Enter the kerf as a number, for example {example}.",
+  "errKerfLarge": "The kerf looks too large for this sheet.",
+  "errParts": "Check part {rows}: length and width must be numbers above zero and quantity a whole number from 1 to {max}.",
+  "errUnclear": "“{text}” is unclear: if you mean {plain} mm, write it without a thousands separator.",
+  "fixSheet": "Fix the sheet settings above to see a layout.",
+  "addOnePart": "Add at least one part with a length and width.",
+  "pieces": {
+    "one": "{n} piece",
+    "other": "{n} pieces"
+  },
+  "sheets": {
+    "one": "{n} sheet",
+    "other": "{n} sheets"
+  },
+  "offcuts": {
+    "one": "{n} offcut",
+    "other": "{n} offcuts"
+  },
+  "percent": "{n}%",
+  "statusLayout": "{pieces} on {sheets}, {waste} waste.",
+  "statusNone": "No parts fit on this sheet.",
+  "statusOversize": {
+    "one": "{n} part is larger than the sheet.",
+    "other": "{n} parts are larger than the sheet."
+  },
+  "printSummary": "Sheet {size} {unit} (length × width) · kerf {kerf} {unit} · {turn} · {date}",
+  "turnOn": "parts may turn 90°",
+  "turnOff": "parts keep their length along the sheet length",
+  "notPlaced": "Not placed: larger than the {size} {unit} sheet in either direction.",
+  "notPlacedNoTurn": "Not placed: larger than the {size} {unit} sheet (turning is off).",
+  "oversizeItem": "Part {n}, {label}: {size} {unit} × {qty}",
+  "statSheets": {
+    "one": "sheet",
+    "other": "sheets"
+  },
+  "statPieces": {
+    "one": "piece placed",
+    "other": "pieces placed"
+  },
+  "statWaste": "waste",
+  "statOffcuts": {
+    "one": "offcut ≥ {min} {unit}",
+    "other": "offcuts ≥ {min} {unit}"
+  },
+  "noneFit": "No parts fit on this sheet.",
+  "sheetOf": "Sheet {n} of {total}",
+  "sheetUsed": "{used} used · {pieces}",
+  "legendPart": "Part (label, then length × width)",
+  "legendOffcut": "Offcut",
+  "legendTurned": "↻ turned 90°",
+  "tableCaption": "Pieces on sheet {n} ({unit}; position from the top-left corner)",
+  "thPart": "Part",
+  "thLabel": "Label",
+  "thSize": "Length × width",
+  "thLeft": "From left",
+  "thTop": "From top",
+  "thTurned": "Turned",
+  "yes": "Yes",
+  "no": "No",
+  "thLength": "Length ({unit})",
+  "thWidth": "Width ({unit})",
+  "thQty": "Qty",
+  "thPlaced": "Placed",
+  "thSheet": "Sheet",
+  "tooLarge": "{n} (too large)",
+  "offcutList": "Offcuts (long side × short side, {unit}): {list}.",
+  "offcutNone": "No offcuts of {min} {unit} or more on this sheet.",
+  "svgTitle": "Sheet {n} layout",
+  "svgDesc": "{size} {unit} sheet with {pieces} and {offcuts}. The table below lists every piece and position.",
+  "piece": "{label} {size} {unit}",
+  "pieceTurned": "{label} {size} {unit}, turned"
+}
+  </script>
+  <script src="../assets/tool-i18n.js" defer></script>
   <script src="packer.js" defer></script>
+  <script src="numbers.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body class="cutlist-site">
@@ -28,6 +266,11 @@
   <main id="main" class="wrap cutlist-wrap" tabindex="-1">
     <header class="no-print">
       <p><a href="../">MubarakLab</a></p>
+      <nav class="lang-nav no-print" aria-label="Language">
+        <span lang="en" aria-current="page">English</span>
+        <a href="../es/lista-de-corte/" lang="es" hreflang="es">Español</a>
+        <a href="../pt-br/lista-de-corte/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+      </nav>
       <h1>Plywood cut list calculator</h1>
       <p class="tagline">Lay out your parts on full sheets, with the saw kerf counted between every cut.</p>
       <p>Free, no sign-up. Everything runs in this browser tab: your parts are never uploaded, and the page has no analytics or cookies. Your last inputs are kept in this browser only.</p>
@@ -74,7 +317,7 @@
 
       <fieldset class="cl-fieldset">
         <legend>Parts <span class="cl-count" id="part-count"></span></legend>
-        <p class="cl-hint" id="parts-hint">Inches accept fractions such as <code>23 1/2</code> or <code>23-1/2</code>. Up to 20 rows.</p>
+        <p class="cl-hint" id="parts-hint">Inches accept fractions such as <code>23 1/2</code> or <code>23-1/2</code>. A comma or a dot both work as the decimal mark. Up to 20 rows.</p>
         <div class="cl-table-scroll">
           <table class="cl-parts-input">
             <caption class="visually-hidden">Parts to cut</caption>
@@ -119,10 +362,49 @@
       <p class="print-only">Made with the free plywood cut list calculator at mubaraklabs.com/plywood-cut-list/</p>
     </section>
 
+    <section class="no-print" aria-labelledby="what-heading">
+      <h2 id="what-heading">What this calculator does</h2>
+      <p>Give it one sheet size, your blade width and a list of rectangular parts. It tells you how many sheets to buy, draws where each part goes, gives every part a position measured from the sheet corner, and lists the offcuts big enough to keep.</p>
+      <p>It suits cabinet sides, shelves, drawer parts and anything else you cut from plywood, MDF, particle board or melamine.</p>
+    </section>
+
+    <section class="no-print" aria-labelledby="steps-heading">
+      <h2 id="steps-heading">How to use it</h2>
+      <ol>
+        <li>Pick inches or millimetres, then your sheet size. Choose “Custom size” for any other sheet, or to plan around a piece you already have.</li>
+        <li>Enter the kerf: the width of wood the blade turns to dust. If you are not sure, make a cut in scrap and measure the slot.</li>
+        <li>Add one row per part, with its quantity. Use the size you will cut. If an edge gets banding, take the thickness of the banding off first.</li>
+        <li>If the grain matters, enter the size along the grain as the length, then turn off “Parts may turn 90°”.</li>
+        <li>Print the layout and check each size against your drawing before you cut.</li>
+      </ol>
+    </section>
+
+    <section class="no-print" aria-labelledby="example-heading">
+      <h2 id="example-heading">Worked example: a bookcase from one sheet</h2>
+      <p>The example button loads a bookcase: two sides at 72 × 11 1/4 in, four shelves at 34 1/2 × 11 in, a top at 36 × 12 in and a toe kick at 34 1/2 × 3 in. With a 1/8 in kerf, all eight pieces fit on one 4×8 sheet with about 20% waste. The largest offcut is 34 1/2 × 14 1/8 in, enough for a fifth shelf.</p>
+      <p>Now turn off “Parts may turn 90°”. With every length kept along the sheet, seven pieces fit and the last one needs a second sheet. That is worth knowing before you buy: here, keeping the grain the same way on every part costs a sheet.</p>
+    </section>
+
+    <section class="no-print" aria-labelledby="limits-heading">
+      <h2 id="limits-heading">What it does not do</h2>
+      <ul>
+        <li>It plans one sheet size at a time, with up to 20 rows and 50 of each part.</li>
+        <li>It handles rectangles only: no curves, angles or long boards cut to length.</li>
+        <li>It does not trim the factory edges or tell you the order of cuts.</li>
+        <li>It finds a good layout quickly. It does not prove that no better one exists.</li>
+      </ul>
+    </section>
+
     <section class="card cl-funnel no-print" aria-labelledby="funnel-heading">
-      <h2 id="funnel-heading">Take the plan to the workshop</h2>
-      <p>Save it, add grain direction, track offcuts and plan several sheets in Kerfwise.</p>
-      <p class="cl-hint">Kerfwise is our cut-plan app for iPhone (iOS 26 or later). It is free to download; offcut tracking through recorded cuts is part of Kerfwise Pro, a one-time purchase with a free 7-day trial.</p>
+      <h2 id="funnel-heading">When the job is bigger: Kerfwise for iPhone</h2>
+      <p>Kerfwise is our cut-plan app for iPhone (iOS 26 or later). It does what this page leaves out:</p>
+      <ul>
+        <li>Plans across sheets, boards and offcuts of different sizes in one project, including straight lengths of lumber.</li>
+        <li>Sets grain direction, edge trims and which parts may turn.</li>
+        <li>Gives you the cut order, and saves the plan on your phone for the workshop.</li>
+      </ul>
+      <p><strong>Free:</strong> one active project at a time, planned in full, with layouts, the cut order and a PDF of the plan. Each PDF page carries a small Kerfwise line.</p>
+      <p><strong>Kerfwise Pro</strong> is a one-time purchase, not a subscription. It adds unlimited projects, reserved stock, a record of real cuts and the offcuts you keep, CSV files, QR label sheets and PDFs without the Kerfwise line. A 7-day trial is free and ends by itself. See the App Store for the price in your country.</p>
       <p><a class="store-badge" href="https://apps.apple.com/app/apple-store/id6818040854?pt=127572059&amp;ct=webtool-kerfwise-202611&amp;mt=8"><span class="store-badge-label"><span class="store-badge-small">Download Kerfwise on the</span><span class="store-badge-big">App Store</span></span></a></p>
       <p><a href="../kerfwise/">More about Kerfwise →</a></p>
     </section>
@@ -144,6 +426,10 @@
       <details>
         <summary>Does it handle grain direction?</summary>
         <p>Only in a simple way: turn off “Parts may turn 90°” and every part keeps its length along the sheet length. You cannot set grain part by part here.</p>
+      </details>
+      <details>
+        <summary>Does it allow for edge banding?</summary>
+        <p>No. Enter the size you will cut, before the banding goes on. For a 300 mm wide shelf with 1 mm banding on its front edge, enter 299 mm.</p>
       </details>
       <details>
         <summary>Are my parts uploaded or saved anywhere?</summary>

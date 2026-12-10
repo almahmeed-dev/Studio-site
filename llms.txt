@@ -30,6 +30,13 @@ Facts below match the live App Store listings as of 28 October 2026. Prices are 
 
 - [Image to SVG converter](https://mubaraklabs.com/image-to-svg/): traces a picture into a one- or two-colour SVG inside the browser; the image is never uploaded. The full version is the Stencilsmith iPhone app.
 - [Plywood cut list calculator](https://mubaraklabs.com/plywood-cut-list/): lays out up to 20 parts on one sheet size with blade kerf and a print view, in the browser. Kerfwise on iPhone adds grain direction, mixed sheet and board sizes and, with Kerfwise Pro, offcut tracking.
+- [Lista de corte para tableros](https://mubaraklabs.com/es/lista-de-corte/): the cut list calculator in Spanish, in millimetres, with sheet sizes sold in Latin America.
+- [Lista de corte para chapas](https://mubaraklabs.com/pt-br/lista-de-corte/): the cut list calculator in Brazilian Portuguese, in millimetres, with Brazilian MDF and plywood sheet sizes.
+- [Bild in SVG umwandeln](https://mubaraklabs.com/de/bild-in-svg/): the image to SVG converter in German.
+- [Convertir une image en SVG](https://mubaraklabs.com/fr/image-en-svg/): the image to SVG converter in French.
+- [Convertir imagen a SVG](https://mubaraklabs.com/es/imagen-a-svg/): the image to SVG converter in Spanish.
+- [Converter imagem para SVG](https://mubaraklabs.com/pt-br/imagem-para-svg/): the image to SVG converter in Brazilian Portuguese.
+- [画像をSVGに変換](https://mubaraklabs.com/ja/image-to-svg/): the image to SVG converter in Japanese.
 
 ## Policies and contact
 

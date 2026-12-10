@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Lista de corte gratis para tableros de triplay, MDF y melamina</title>
+  <meta name="description" content="Calculadora de cortes gratis en tu navegador. Escribe hasta 20 medidas de pieza y el ancho de corte de tu sierra, y obtén el plano de corte de cada tablero, con desperdicio y sobrantes, listo para imprimir.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-itunes-app" content="app-id=6818040854">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MubarakLab">
+  <meta property="og:locale" content="es_LA">
+  <meta property="og:title" content="Lista de corte para tableros, gratis">
+  <meta property="og:description" content="Acomoda hasta 20 medidas de pieza en tableros de triplay, MDF o melamina, con el ancho de corte de tu sierra. Funciona en tu navegador; no se sube nada.">
+  <meta property="og:url" content="https://mubaraklabs.com/es/lista-de-corte/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Lista de corte para tableros, gratis">
+  <meta name="twitter:description" content="Acomoda hasta 20 medidas de pieza en tableros de triplay, MDF o melamina, con el ancho de corte de tu sierra. Funciona en tu navegador; no se sube nada.">
+  <link rel="canonical" href="https://mubaraklabs.com/es/lista-de-corte/">
+  <link rel="alternate" hreflang="en" href="https://mubaraklabs.com/plywood-cut-list/">
+  <link rel="alternate" hreflang="es" href="https://mubaraklabs.com/es/lista-de-corte/">
+  <link rel="alternate" hreflang="pt-BR" href="https://mubaraklabs.com/pt-br/lista-de-corte/">
+  <link rel="alternate" hreflang="x-default" href="https://mubaraklabs.com/plywood-cut-list/">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../plywood-cut-list/cut-list.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora de lista de corte",
+  "url": "https://mubaraklabs.com/es/lista-de-corte/",
+  "description": "Calculadora gratis de lista de corte para triplay, MDF, melamina y otros tableros. Acomoda hasta 20 medidas de pieza en un tamaño de tablero, cuenta el ancho de corte de la sierra e imprime el plano. Funciona en el navegador y no sube nada.",
+  "inLanguage": "es",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Cualquier navegador web moderno",
+  "browserRequirements": "Requiere JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MubarakLab",
+    "url": "https://mubaraklabs.com/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "es",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Es el mejor acomodo posible?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No necesariamente. La página prueba varias decenas de combinaciones de orden y colocación, se queda con la que usa menos tableros y te la muestra. Es una búsqueda rápida, no una garantía: una persona con paciencia o un programa más lento a veces logran algo mejor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo se cuenta el ancho de corte?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cada corte consume el ancho de corte, es decir, la ranura que deja el disco. Entre dos piezas vecinas queda al menos ese espacio, y la medida de los sobrantes es lo que queda después del corte. Una pieza que llega justo al borde del tablero no necesita corte de ese lado. La página no refila los bordes de fábrica: si los de tu tablero están dañados, escribe una medida de tablero un poco menor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Se puede cortar con sierra de banco o sierra de riel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Todos los cortes son rectos y van de lado a lado de la parte que dividen. Eso sirve para sierra de banco, sierra de riel, escuadradora y seccionadora. La página no indica el orden de los cortes, así que planea los primeros cortes largos antes de empezar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Toma en cuenta la veta?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Solo de forma sencilla: desactiva “Las piezas se pueden girar 90°” y el largo de cada pieza seguirá el largo del tablero. Aquí no puedes indicar la veta pieza por pieza."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Descuenta el tapacanto?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Escribe la medida que vas a cortar, antes de pegar el tapacanto. Por ejemplo, para una repisa de 300 mm de ancho con tapacanto de 1 mm en el frente, escribe 299 mm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Se suben o se guardan mis piezas en algún lugar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No se suben. El cálculo lo hace JavaScript en esta pestaña, y la página no hace ninguna conexión después de cargar. Tus últimos datos quedan en el almacenamiento local de este navegador para la próxima vez; si borras los datos del navegador, desaparecen."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/json" id="tool-strings">
+{
+  "page": {
+    "units": "mm",
+    "preset": "4x8",
+    "example": {
+      "mm": [
+        {
+          "label": "Lateral",
+          "length": "1800",
+          "width": "300",
+          "qty": "2"
+        },
+        {
+          "label": "Base y techo",
+          "length": "764",
+          "width": "300",
+          "qty": "2"
+        },
+        {
+          "label": "Repisa",
+          "length": "764",
+          "width": "290",
+          "qty": "3"
+        },
+        {
+          "label": "Zócalo",
+          "length": "764",
+          "width": "80",
+          "qty": "1"
+        }
+      ],
+      "in": [
+        {
+          "label": "Lateral",
+          "length": "70 7/8",
+          "width": "11 3/4",
+          "qty": "2"
+        },
+        {
+          "label": "Base y techo",
+          "length": "30",
+          "width": "11 3/4",
+          "qty": "2"
+        },
+        {
+          "label": "Repisa",
+          "length": "30",
+          "width": "11 3/8",
+          "qty": "3"
+        },
+        {
+          "label": "Zócalo",
+          "length": "30",
+          "width": "3 1/8",
+          "qty": "1"
+        }
+      ]
+    }
+  },
+  "unitIn": "pulg",
+  "unitMm": "mm",
+  "rowCount": "({n} de {max})",
+  "partN": "Pieza {n}",
+  "fieldLabel": "Pieza {n}: nombre",
+  "fieldLength": "Pieza {n}: largo",
+  "fieldWidth": "Pieza {n}: ancho",
+  "fieldQty": "Pieza {n}: cantidad",
+  "removePart": "Quitar la pieza {n}",
+  "removePartNamed": "Quitar la pieza {n} ({label})",
+  "removedPart": "Se quitó la pieza {n}.",
+  "removedPartNamed": "Se quitó la pieza {n} ({label}).",
+  "switchedMm": "Ahora en milímetros. Las medidas se redondearon a múltiplos de {step} mm.",
+  "switchedIn": "Ahora en pulgadas. Las medidas se redondearon a múltiplos de 1/16 de pulgada.",
+  "exampleLoaded": "Se cargó el ejemplo del librero.",
+  "cleared": "Se borró la lista de piezas.",
+  "errSheet": "Escribe el largo y el ancho del tablero.",
+  "errKerf": "Escribe el ancho de corte como número, por ejemplo {example}.",
+  "errKerfLarge": "El ancho de corte parece demasiado grande para este tablero.",
+  "errParts": "Revisa estas filas: {rows}. El largo y el ancho deben ser números mayores que cero, y la cantidad, un número entero de 1 a {max}.",
+  "errUnclear": "“{text}” no queda claro: si son {plain} mm, escríbelo sin separador de miles.",
+  "fixSheet": "Corrige los datos del tablero para ver el plano.",
+  "addOnePart": "Agrega al menos una pieza con largo y ancho.",
+  "pieces": {
+    "one": "{n} pieza",
+    "other": "{n} piezas"
+  },
+  "sheets": {
+    "one": "{n} tablero",
+    "other": "{n} tableros"
+  },
+  "offcuts": {
+    "one": "{n} sobrante",
+    "other": "{n} sobrantes"
+  },
+  "percent": "{n} %",
+  "statusLayout": "{pieces} en {sheets}, {waste} de desperdicio.",
+  "statusNone": "Ninguna pieza cabe en este tablero.",
+  "statusOversize": {
+    "one": "{n} pieza es más grande que el tablero.",
+    "other": "{n} piezas son más grandes que el tablero."
+  },
+  "printSummary": "Tablero de {size} {unit} (largo × ancho) · ancho de corte {kerf} {unit} · {turn} · {date}",
+  "turnOn": "las piezas se pueden girar 90°",
+  "turnOff": "el largo de las piezas sigue el largo del tablero",
+  "notPlaced": "Sin colocar: no cabe en el tablero de {size} {unit} en ningún sentido.",
+  "notPlacedNoTurn": "Sin colocar: no cabe en el tablero de {size} {unit} (el giro está desactivado).",
+  "oversizeItem": "Pieza {n}, {label}: {size} {unit} × {qty}",
+  "statSheets": {
+    "one": "tablero",
+    "other": "tableros"
+  },
+  "statPieces": {
+    "one": "pieza colocada",
+    "other": "piezas colocadas"
+  },
+  "statWaste": "desperdicio",
+  "statOffcuts": {
+    "one": "sobrante ≥ {min} {unit}",
+    "other": "sobrantes ≥ {min} {unit}"
+  },
+  "noneFit": "Ninguna pieza cabe en este tablero.",
+  "sheetOf": "Tablero {n} de {total}",
+  "sheetUsed": "{used} aprovechado · {pieces}",
+  "legendPart": "Pieza (nombre y largo × ancho)",
+  "legendOffcut": "Sobrante",
+  "legendTurned": "↻ girada 90°",
+  "tableCaption": "Piezas del tablero {n} ({unit}; posición desde la esquina superior izquierda)",
+  "thPart": "Pieza",
+  "thLabel": "Nombre",
+  "thSize": "Largo × ancho",
+  "thLeft": "Desde la izquierda",
+  "thTop": "Desde arriba",
+  "thTurned": "Girada",
+  "yes": "Sí",
+  "no": "No",
+  "thLength": "Largo ({unit})",
+  "thWidth": "Ancho ({unit})",
+  "thQty": "Cant.",
+  "thPlaced": "Colocadas",
+  "thSheet": "Tablero",
+  "tooLarge": "{n} (no cabe)",
+  "offcutList": "Sobrantes (lado largo × lado corto, {unit}): {list}.",
+  "offcutNone": "Este tablero no deja sobrantes de {min} {unit} o más.",
+  "svgTitle": "Plano del tablero {n}",
+  "svgDesc": "Tablero de {size} {unit} con {pieces} y {offcuts}. La tabla de abajo indica cada pieza y su posición.",
+  "piece": "{label} {size} {unit}",
+  "pieceTurned": "{label} {size} {unit}, girada"
+}
+  </script>
+  <script src="../../assets/tool-i18n.js" defer></script>
+  <script src="../../plywood-cut-list/packer.js" defer></script>
+  <script src="../../plywood-cut-list/numbers.js" defer></script>
+  <script src="../../plywood-cut-list/app.js" defer></script>
+</head>
+<body class="cutlist-site">
+  <a class="skip-link" href="#main">Ir al contenido</a>
+  <main id="main" class="wrap cutlist-wrap" tabindex="-1">
+    <header class="no-print">
+      <p><a href="../../" hreflang="en">MubarakLab</a></p>
+      <nav class="lang-nav no-print" aria-label="Idioma">
+        <a href="../../plywood-cut-list/" lang="en" hreflang="en">English</a>
+        <span lang="es" aria-current="page">Español</span>
+        <a href="../../pt-br/lista-de-corte/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+      </nav>
+      <h1>Lista de corte para tableros</h1>
+      <p class="tagline">Acomoda tus piezas en tableros completos, contando el ancho de corte de la sierra en cada corte.</p>
+      <p>Gratis y sin registro. Todo funciona en esta pestaña del navegador: tus piezas nunca se suben a internet y la página no usa analítica ni cookies. Tus últimos datos se guardan solo en este navegador.</p>
+    </header>
+
+    <form id="cut-form" class="no-print" novalidate aria-describedby="form-status">
+      <fieldset class="cl-fieldset">
+        <legend>Tablero</legend>
+        <div class="cl-grid">
+          <div class="cl-field">
+            <span class="cl-label" id="units-label">Unidades</span>
+            <div class="cl-segment" role="radiogroup" aria-labelledby="units-label">
+              <label><input type="radio" name="units" value="mm" checked> Milímetros</label>
+              <label><input type="radio" name="units" value="in"> Pulgadas</label>
+            </div>
+          </div>
+          <div class="cl-field">
+            <label class="cl-label" for="sheet-preset">Medida del tablero</label>
+            <select id="sheet-preset" name="preset" aria-describedby="preset-hint">
+              <option value="4x8">2440 × 1220 mm (4 × 8 pies)</option>
+              <option value="2440x1830">2440 × 1830 mm</option>
+              <option value="2500x1830">2500 × 1830 mm</option>
+              <option value="custom">Otra medida</option>
+            </select>
+            <p class="cl-hint" id="preset-hint">La medida cambia según el país y el fabricante. Mide tu tablero antes de cortar.</p>
+          </div>
+          <div class="cl-field">
+            <label class="cl-label" for="sheet-length">Largo del tablero <span class="unit-tag"></span></label>
+            <input id="sheet-length" name="sheetLength" type="text" inputmode="decimal" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="cl-field">
+            <label class="cl-label" for="sheet-width">Ancho del tablero <span class="unit-tag"></span></label>
+            <input id="sheet-width" name="sheetWidth" type="text" inputmode="decimal" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="cl-field">
+            <label class="cl-label" for="kerf">Ancho de corte de la sierra (kerf) <span class="unit-tag"></span></label>
+            <input id="kerf" name="kerf" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="kerf-hint">
+            <p class="cl-hint" id="kerf-hint">Lo habitual: 3 mm o 1/8 de pulgada. Escribe 0 para no contarlo.</p>
+          </div>
+          <div class="cl-field cl-check">
+            <label><input id="allow-rotate" name="allowRotate" type="checkbox" checked> Las piezas se pueden girar 90°</label>
+            <p class="cl-hint">Desactiva esta opción para que el largo de cada pieza siga el largo del tablero.</p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="cl-fieldset">
+        <legend>Piezas <span class="cl-count" id="part-count"></span></legend>
+        <p class="cl-hint" id="parts-hint">Puedes escribir decimales con coma o con punto. En pulgadas también se aceptan fracciones, como <code>23 1/2</code>. Hasta 20 filas.</p>
+        <div class="cl-table-scroll">
+          <table class="cl-parts-input">
+            <caption class="visually-hidden">Piezas para cortar</caption>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Largo <span class="unit-tag"></span></th>
+                <th scope="col">Ancho <span class="unit-tag"></span></th>
+                <th scope="col">Cant.</th>
+                <th scope="col"><span class="visually-hidden">Quitar</span></th>
+              </tr>
+            </thead>
+            <tbody id="parts-body"></tbody>
+          </table>
+        </div>
+        <div class="cl-actions">
+          <button type="button" id="add-part" class="cl-btn">Agregar pieza</button>
+          <button type="button" id="load-example" class="cl-btn cl-btn-quiet">Cargar el ejemplo del librero</button>
+          <button type="button" id="clear-parts" class="cl-btn cl-btn-quiet">Borrar piezas</button>
+        </div>
+      </fieldset>
+
+      <div class="cl-actions">
+        <button type="submit" class="cl-btn cl-btn-primary">Acomodar las piezas</button>
+        <button type="button" id="print-btn" class="cl-btn">Imprimir el plano</button>
+      </div>
+      <p id="form-status" class="cl-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <section id="results" aria-labelledby="results-heading" class="cl-results">
+      <h2 id="results-heading">Plano de corte</h2>
+      <p class="print-only" id="print-summary"></p>
+      <div id="oversize" role="alert"></div>
+      <div id="summary" class="cl-summary"></div>
+      <div id="sheets"></div>
+      <h3 id="parts-list-heading">Lista de piezas</h3>
+      <div class="cl-table-scroll">
+        <table class="cl-table" id="parts-list" aria-labelledby="parts-list-heading"></table>
+      </div>
+      <p class="cl-hint">El plano sale de una búsqueda rápida; no garantiza el mejor resultado posible. Los dibujos están a escala, pero no son plantillas a tamaño real: mide y marca cada pieza en el tablero antes de cortar.</p>
+      <p class="print-only">Hecho con la calculadora gratis de lista de corte de mubaraklabs.com/es/lista-de-corte/</p>
+    </section>
+
+    <section class="no-print" aria-labelledby="what-heading">
+      <h2 id="what-heading">Qué hace esta calculadora</h2>
+      <p>Le das la medida de un tablero, el ancho de corte de tu sierra y una lista de piezas rectangulares. Te dice cuántos tableros necesitas, dibuja dónde va cada pieza, indica su posición desde la esquina del tablero y lista los sobrantes que vale la pena guardar.</p>
+      <p>Sirve para laterales, repisas, cajones y cualquier otra pieza que cortes de triplay (contrachapado, terciado o tríplex), MDF, aglomerado o melamina. A esta lista también se le llama despiece. Según el país, al tablero también le dicen hoja, plancha, placa o lámina.</p>
+    </section>
+
+    <section class="no-print" aria-labelledby="steps-heading">
+      <h2 id="steps-heading">Cómo usarla</h2>
+      <ol>
+        <li>Elige milímetros o pulgadas y luego la medida de tu tablero. Usa “Otra medida” si el tuyo es distinto o si vas a aprovechar un retazo.</li>
+        <li>Escribe el ancho de corte: la madera que el disco convierte en aserrín. Si no lo sabes, haz un corte en un retazo y mide la ranura.</li>
+        <li>Agrega una fila por pieza, con su cantidad. Escribe la medida que vas a cortar. Si un canto lleva tapacanto (cubrecanto), resta antes su grosor.</li>
+        <li>Si importa la veta, escribe como largo la medida que va en el sentido de la veta (casi siempre va a lo largo del tablero) y desactiva “Las piezas se pueden girar 90°”.</li>
+        <li>Imprime el plano y compara cada medida con tu dibujo antes de cortar.</li>
+      </ol>
+    </section>
+
+    <section class="no-print" aria-labelledby="example-heading">
+      <h2 id="example-heading">Ejemplo: un librero con un solo tablero</h2>
+      <p>El botón de ejemplo carga un librero (biblioteca o estantería): dos laterales de 1800 × 300 mm, base y techo de 764 × 300 mm, tres repisas de 764 × 290 mm y un zócalo de 764 × 80 mm. Con un ancho de corte de 3 mm, las ocho piezas caben en un tablero de 2440 × 1220 mm, con cerca de 24 % de desperdicio. El sobrante más grande mide 1220 × 261 mm.</p>
+      <p>Ahora cambia la cantidad de repisas de 3 a 4. Con esa sola pieza de más, la calculadora ya pide un segundo tablero. Conviene saberlo antes de comprar el material.</p>
+    </section>
+
+    <section class="no-print" aria-labelledby="limits-heading">
+      <h2 id="limits-heading">Qué no hace</h2>
+      <ul>
+        <li>Trabaja con una sola medida de tablero a la vez, con hasta 20 filas y 50 piezas por fila.</li>
+        <li>Solo acepta rectángulos: nada de curvas ni ángulos. Tampoco calcula tablas o listones que solo se cortan a un largo dado.</li>
+        <li>No descuenta el refilado de los bordes de fábrica ni indica el orden de los cortes.</li>
+        <li>Encuentra rápido un buen plano, pero no demuestra que no exista uno mejor.</li>
+      </ul>
+    </section>
+
+    <section class="card cl-funnel no-print" aria-labelledby="funnel-heading">
+      <h2 id="funnel-heading">Para trabajos más grandes: Kerfwise para iPhone</h2>
+      <p>Kerfwise es nuestra app de planos de corte para iPhone (iOS 26 o posterior). Hace lo que esta página no hace:</p>
+      <ul>
+        <li>Combina en un mismo proyecto tableros, tablas y sobrantes de distintas medidas, incluidos listones que solo se cortan a un largo dado.</li>
+        <li>Permite definir el sentido de la veta, el refilado de bordes y qué piezas se pueden girar.</li>
+        <li>Te da el orden de los cortes y guarda el plan en tu teléfono para el taller.</li>
+      </ul>
+      <p><strong>Gratis:</strong> un proyecto activo a la vez, con el plan completo: diagramas, orden de cortes y PDF. Cada página del PDF lleva una pequeña leyenda de Kerfwise.</p>
+      <p><strong>Kerfwise Pro</strong> se paga una sola vez; no es una suscripción. Agrega proyectos ilimitados, reserva de material, registro de los cortes reales y de los sobrantes que guardas, archivos CSV, hojas de etiquetas QR y PDF sin la leyenda de Kerfwise. La prueba de 7 días es gratis y termina sola. Consulta el precio para tu país en el App Store.</p>
+      <!-- app-language-note: remove when the app ships in this language -->
+      <p>Por ahora, los textos dentro de la app están en inglés.</p>
+      <p><a class="store-badge" href="https://apps.apple.com/app/apple-store/id6818040854?pt=127572059&amp;ct=webtool-kerfwise-es-202612&amp;mt=8"><span class="store-badge-label"><span class="store-badge-small">Descarga Kerfwise en el</span><span class="store-badge-big">App Store</span></span></a></p>
+      <p><a href="../../kerfwise/" hreflang="en">Más sobre Kerfwise (en inglés) →</a></p>
+    </section>
+
+    <section class="faq no-print" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Preguntas</h2>
+      <details>
+        <summary>¿Es el mejor acomodo posible?</summary>
+        <p>No necesariamente. La página prueba varias decenas de combinaciones de orden y colocación, se queda con la que usa menos tableros y te la muestra. Es una búsqueda rápida, no una garantía: una persona con paciencia o un programa más lento a veces logran algo mejor.</p>
+      </details>
+      <details>
+        <summary>¿Cómo se cuenta el ancho de corte?</summary>
+        <p>Cada corte consume el ancho de corte, es decir, la ranura que deja el disco. Entre dos piezas vecinas queda al menos ese espacio, y la medida de los sobrantes es lo que queda después del corte. Una pieza que llega justo al borde del tablero no necesita corte de ese lado. La página no refila los bordes de fábrica: si los de tu tablero están dañados, escribe una medida de tablero un poco menor.</p>
+      </details>
+      <details>
+        <summary>¿Se puede cortar con sierra de banco o sierra de riel?</summary>
+        <p>Sí. Todos los cortes son rectos y van de lado a lado de la parte que dividen. Eso sirve para sierra de banco, sierra de riel, escuadradora y seccionadora. La página no indica el orden de los cortes, así que planea los primeros cortes largos antes de empezar.</p>
+      </details>
+      <details>
+        <summary>¿Toma en cuenta la veta?</summary>
+        <p>Solo de forma sencilla: desactiva “Las piezas se pueden girar 90°” y el largo de cada pieza seguirá el largo del tablero. Aquí no puedes indicar la veta pieza por pieza.</p>
+      </details>
+      <details>
+        <summary>¿Descuenta el tapacanto?</summary>
+        <p>No. Escribe la medida que vas a cortar, antes de pegar el tapacanto. Por ejemplo, para una repisa de 300 mm de ancho con tapacanto de 1 mm en el frente, escribe 299 mm.</p>
+      </details>
+      <details>
+        <summary>¿Se suben o se guardan mis piezas en algún lugar?</summary>
+        <p>No se suben. El cálculo lo hace JavaScript en esta pestaña, y la página no hace ninguna conexión después de cargar. Tus últimos datos quedan en el almacenamiento local de este navegador para la próxima vez; si borras los datos del navegador, desaparecen.</p>
+      </details>
+    </section>
+
+    <footer class="no-print">
+      <nav class="site-nav" aria-label="Pie de página"><a href="../../" hreflang="en">MubarakLab</a><a href="../../kerfwise/" hreflang="en">Kerfwise</a></nav>
+      <p>&copy; 2026 Mubarak Almahmeed &middot; MubarakLab</p>
+    </footer>
+  </main>
+
+  <template id="part-row">
+    <tr>
+      <th scope="row" class="cl-rownum"></th>
+      <td><label class="visually-hidden" data-for="label"></label><input data-field="label" type="text" maxlength="40" autocomplete="off"></td>
+      <td><label class="visually-hidden" data-for="length"></label><input data-field="length" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"></td>
+      <td><label class="visually-hidden" data-for="width"></label><input data-field="width" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"></td>
+      <td><label class="visually-hidden" data-for="qty"></label><input data-field="qty" type="number" min="1" max="50" step="1" inputmode="numeric"></td>
+      <td><button type="button" class="cl-remove" data-action="remove">Quitar</button></td>
+    </tr>
+  </template>
+</body>
+</html>

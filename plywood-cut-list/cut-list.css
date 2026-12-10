@@ -65,6 +65,26 @@
   min-height: 44px;
 }
 
+/* Links to the other language versions */
+.lang-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.lang-nav a,
+.lang-nav span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.lang-nav span {
+  color: var(--muted);
+}
+
 .visually-hidden {
   position: absolute !important;
   width: 1px;
@@ -361,7 +381,6 @@
 .cl-svg .offcut {
   fill: var(--cl-offcut);
   stroke: var(--cl-offcut-edge);
-  stroke-dasharray: 6 4;
 }
 
 .cl-svg text {
@@ -519,7 +538,7 @@
 
   .cutlist-wrap {
     max-width: none;
-    padding: 0;
+    padding: 0 1px; /* keeps the outer borders inside the printed area */
   }
 
   .cl-results h2 {
@@ -544,6 +563,24 @@
   }
 
   .cl-table tr {
+    break-inside: avoid;
+  }
+
+  .cl-table {
+    font-size: 9pt;
+  }
+
+  .cl-table th,
+  .cl-table td {
+    padding: 0.15rem 0.4rem;
+  }
+
+  .cl-swatch {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cl-hint {
     break-inside: avoid;
   }
 

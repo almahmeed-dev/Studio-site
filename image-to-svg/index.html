@@ -10,8 +10,16 @@
 <meta name="description" content="Convert a JPG or PNG to SVG for free, right in your browser. Your image is never uploaded. One or two colors, threshold, invert and despeckle, then download a clean SVG of filled shapes.">
 <meta name="apple-itunes-app" content="app-id=6819163438">
 <link rel="canonical" href="https://mubaraklabs.com/image-to-svg/">
+<link rel="alternate" hreflang="en" href="https://mubaraklabs.com/image-to-svg/">
+<link rel="alternate" hreflang="de" href="https://mubaraklabs.com/de/bild-in-svg/">
+<link rel="alternate" hreflang="fr" href="https://mubaraklabs.com/fr/image-en-svg/">
+<link rel="alternate" hreflang="es" href="https://mubaraklabs.com/es/imagen-a-svg/">
+<link rel="alternate" hreflang="pt-BR" href="https://mubaraklabs.com/pt-br/imagem-para-svg/">
+<link rel="alternate" hreflang="ja" href="https://mubaraklabs.com/ja/image-to-svg/">
+<link rel="alternate" hreflang="x-default" href="https://mubaraklabs.com/image-to-svg/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MubarakLab">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Free Image to SVG Converter (no upload)">
 <meta property="og:description" content="Trace a picture to SVG in your browser. The image never leaves your device.">
 <meta property="og:url" content="https://mubaraklabs.com/image-to-svg/">
@@ -27,30 +35,112 @@
   "name": "Image to SVG converter",
   "url": "https://mubaraklabs.com/image-to-svg/",
   "description": "A free image-to-SVG tracer that runs in the browser. The picture is processed on the device and is never uploaded.",
+  "inLanguage": "en",
   "applicationCategory": "DesignApplication",
   "operatingSystem": "Any modern web browser",
   "browserRequirements": "Requires JavaScript",
   "isAccessibleForFree": true,
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "publisher": { "@type": "Organization", "name": "MubarakLab", "url": "https://mubaraklabs.com/" }
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MubarakLab",
+    "url": "https://mubaraklabs.com/"
+  }
 }
 </script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
+  "inLanguage": "en",
   "mainEntity": [
-    { "@type": "Question", "name": "Is my image uploaded anywhere?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. The page reads your picture with your browser, traces it with JavaScript on your device and saves the SVG straight from memory. It has no upload code, and its security policy blocks it from opening network connections. Once the page has loaded, the converter also works offline." } },
-    { "@type": "Question", "name": "Is it free, and what are the limits?",
-      "acceptedAnswer": { "@type": "Answer", "text": "It is free, with no account, watermark or daily limit. To keep it fast, pictures are scaled down to 1600 pixels on the long side before tracing, and the output has one or two colors." } },
-    { "@type": "Question", "name": "Will the SVG work with my cutting machine or laser software?",
-      "acceptedAnswer": { "@type": "Answer", "text": "The file is plain SVG made of filled paths, which design and cutting software that imports SVG can open. It is measured in pixels, not millimeters or inches, so set the size after importing and cut a small test piece first." } },
-    { "@type": "Question", "name": "Which pictures trace best?",
-      "acceptedAnswer": { "@type": "Answer", "text": "High-contrast artwork: ink drawings, logos, silhouettes and clear scans. Photos usually need the threshold moved and specks removed. Your browser decides which file types it can open; JPEG, PNG, WebP and GIF work in current browsers." } },
-    { "@type": "Question", "name": "Can it make single-line paths or more than two colors?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. It traces the outlines of filled shapes in one or two colors. It does not make single-line centerline paths. For up to six colors on separate layers and real-world sizes, the Stencilsmith iPhone app goes further." } }
+    {
+      "@type": "Question",
+      "name": "Is my image uploaded anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The page reads your picture with your browser, traces it with JavaScript on your device and saves the SVG straight from memory. It has no upload code, and its security policy blocks it from opening network connections. Once the page has loaded, the converter also works offline."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it free, and what are the limits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is free, with no account, watermark or daily limit. To keep it fast, pictures are scaled down to 1600 pixels on the long side before tracing, and the output has one or two colors."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the SVG work with my cutting machine or laser software?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The file is plain SVG made of filled paths, which design and cutting software that imports SVG can open. It is measured in pixels, not millimeters or inches, so set the size after importing and cut a small test piece first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which pictures trace best?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "High-contrast artwork: ink drawings, logos, silhouettes and clear scans. Photos usually need the threshold moved and specks removed. Your browser decides which file types it can open; JPEG, PNG, WebP and GIF work in current browsers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it make single-line paths or more than two colors?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It traces the outlines of filled shapes in one or two colors. It does not make single-line centerline paths. For up to six colors on separate layers and real-world sizes, the Stencilsmith iPhone app goes further."
+      }
+    }
   ]
+}
+</script>
+<script type="application/json" id="tool-strings">
+{
+  "speckOff": "off",
+  "threshold": "Threshold",
+  "thresholdDark": "Dark layer threshold",
+  "colorShape": "Shape color",
+  "colorFront": "Front layer color",
+  "tracedName": "{name} (traced)",
+  "tracedImage": "Traced image",
+  "tracing": "Tracing…",
+  "traceFailed": "Tracing failed. Try a smaller picture, or reload the page.",
+  "shapes": {
+    "one": "{n} shape",
+    "other": "{n} shapes"
+  },
+  "holes": {
+    "one": "{n} hole",
+    "other": "{n} holes"
+  },
+  "nodes": {
+    "one": "{n} node",
+    "other": "{n} nodes"
+  },
+  "resultAlt": "SVG trace preview of {name}: {shapes}, {holes}.",
+  "stats": "{shapes}, {holes}, {nodes} · {size} · {w} × {h} px",
+  "kb": "KB",
+  "mb": "MB",
+  "noShapes": "No shapes found. Try moving the threshold or switching Invert.",
+  "ready": "Trace ready. Download the SVG when it looks right.",
+  "notImage": "That file is not an image. Choose a JPEG, PNG, WebP or GIF picture.",
+  "cannotOpen": "This browser cannot open that file. Try saving it as a JPEG or PNG first.",
+  "opening": "Opening {name}…",
+  "noPixels": "That image has no pixels to trace.",
+  "readBlocked": "This browser would not let the page read that image.",
+  "originalAlt": "Original image: {name}",
+  "resized": "Resized from {w0} × {h0} to {w} × {h} px (the 1600 px cap on the long side).",
+  "fullSize": "Traced at its full size, {w} × {h} px (within the 1600 px cap).",
+  "fileSuffix": "-traced",
+  "sampleName": "sample",
+  "imageName": "image"
 }
 </script>
 </head>
@@ -58,6 +148,14 @@
 <main class="wrap tool-wrap">
 <header>
 <p><a href="../">MubarakLab</a></p>
+<nav class="lang-nav" aria-label="Language">
+  <span lang="en" aria-current="page">English</span>
+  <a href="../de/bild-in-svg/" lang="de" hreflang="de">Deutsch</a>
+  <a href="../fr/image-en-svg/" lang="fr" hreflang="fr">Français</a>
+  <a href="../es/imagen-a-svg/" lang="es" hreflang="es">Español</a>
+  <a href="../pt-br/imagem-para-svg/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+  <a href="../ja/image-to-svg/" lang="ja" hreflang="ja">日本語</a>
+</nav>
 <h1 class="tool-title">Image to SVG converter</h1>
 <p class="tagline">Free, in your browser. <strong>Your image never leaves your device.</strong></p>
 </header>
@@ -143,17 +241,52 @@
 <p class="help">The SVG uses filled paths with an even-odd fill, so holes such as the middle of an O stay open. Its size is in pixels; set the final size in the software you import it into.</p>
 </section>
 
-<section class="app-block" aria-labelledby="app-heading">
-<h2 id="app-heading">Open in Stencilsmith</h2>
-<p>This converter is basic on purpose. <strong>Stencilsmith</strong> for iPhone takes the same picture further, on your phone:</p>
+<section aria-labelledby="what-heading">
+<h2 id="what-heading">What this converter does</h2>
+<p>A JPG or PNG is a grid of pixels. An SVG describes shapes by their outlines, so it stays sharp at any size, and cutting or laser software can follow its edges. This page finds the dark areas of your picture (or the light ones, if you choose Invert) and turns them into filled shapes.</p>
+<p>Use it for a logo you only have as a small JPG, an ink drawing you want as a decal, a silhouette for the laser, or lettering for a stencil.</p>
+</section>
+
+<section aria-labelledby="steps-heading">
+<h2 id="steps-heading">How to get a clean trace</h2>
+<ol>
+<li>Start with strong contrast. Scan the drawing, or photograph it straight on in even light, with no shadow across the paper.</li>
+<li>Move Threshold until thin lines are whole and the paper stays empty.</li>
+<li>Raise “Remove specks” until the dust is gone. Lower it again if real dots, such as the dot on an i, disappear.</li>
+<li>Leave “Smooth curves” on for hand drawings. Turn it off for pixel art.</li>
+<li>Download the SVG, import it into your software, set the real width, and cut a small test piece first.</li>
+</ol>
+</section>
+
+<section aria-labelledby="example-heading">
+<h2 id="example-heading">Worked example: the sample drawing</h2>
+<p>Press “Try a sample drawing” to follow along. The picture has a star, a ring with a dot inside it, a grey bar and four specks of dust. With the default settings the trace has 3 shapes (the star, the ring and the dot) and 1 hole (the inside of the ring). Each speck covers 9 pixels, which is under the 16-pixel limit, so all four are gone. The bar is missing because its grey is lighter than the threshold.</p>
+<p>Move Threshold from 128 to 160 and the bar appears as a fourth shape. Or choose “Two colors”: the bar then goes on the grey back layer, which also holds a copy of the other shapes underneath the black ones.</p>
+<p>If you cut the black shapes out to make a stencil, the white band between the ring and the dot falls out too. It needs bridges, thin strips that hold it to the rest. This page does not add bridges; you can draw them in your vector software, or use the app below.</p>
+</section>
+
+<section aria-labelledby="limits-heading">
+<h2 id="limits-heading">What it does not do</h2>
 <ul>
-<li><strong>Layers:</strong> split artwork into as many as six ink colors, each on its own layer (beyond two with the optional Stencilsmith Pro).</li>
-<li><strong>Real size:</strong> SVG with its width and height in millimeters or inches, and an actual-size PDF tiled across A4 or Letter.</li>
-<li><strong>Stencil bridges:</strong> find loose islands, like the center of an O, and add bridges that keep a stencil in one piece.</li>
-<li><strong>Camera capture:</strong> photograph a paper drawing, then crop, straighten and correct the perspective.</li>
-<li><strong>Offline:</strong> tracing, node editing and export run on your iPhone, with no account.</li>
+<li>It traces filled shapes only. It does not make single-line (centerline) paths.</li>
+<li>It gives you one or two colors, not a full-color picture.</li>
+<li>It writes the size in pixels, not in millimeters or inches.</li>
+<li>It has no node editing and no stencil bridges.</li>
+<li>Photos with soft shading trace poorly. Simplify them first, or use them only for silhouettes.</li>
 </ul>
-<p>Free to download for iPhone (iOS 26 or later). Stencilsmith Pro is an optional one-time purchase.</p>
+</section>
+
+<section class="app-block" aria-labelledby="app-heading">
+<h2 id="app-heading">When you need more: Stencilsmith for iPhone</h2>
+<p>Stencilsmith is our app for iPhone (iOS 26 or later). It starts from the same kind of picture and goes further:</p>
+<ul>
+<li><strong>Real size:</strong> SVG with its width and height in millimeters or inches, and an actual-size PDF tiled across A4 or Letter.</li>
+<li><strong>Stencil bridges:</strong> it finds loose islands, like the center of an O, and adds bridges that keep the stencil in one piece.</li>
+<li><strong>Editing:</strong> move nodes and handles, simplify outlines and work in layers.</li>
+<li><strong>Camera:</strong> photograph a paper drawing, then crop, straighten and correct the perspective.</li>
+</ul>
+<p><strong>Free:</strong> capture, cleanup, tracing in up to two colors, node editing and stencil bridges, plus your first three SVG or PDF exports. PNG previews carry a small Stencilsmith mark.</p>
+<p><strong>Stencilsmith Pro</strong> is a one-time purchase, not a subscription. It removes the export limit and the PNG mark, and separates artwork into as many as six colors. A 7-day trial is free and does not renew. See the App Store for the price in your country.</p>
 <p><a class="store-badge" href="https://apps.apple.com/app/apple-store/id6819163438?pt=127572059&amp;ct=webtool-stencilsmith-202611&amp;mt=8"><span class="store-badge-label"><span class="store-badge-small">Download on the</span><span class="store-badge-big">App Store</span></span></a> <a href="../stencilsmith/">More about Stencilsmith</a></p>
 </section>
 
@@ -187,6 +320,7 @@
 <p>© 2026 Mubarak Almahmeed</p>
 </footer>
 </main>
+<script src="../assets/tool-i18n.js"></script>
 <script src="tracer.js"></script>
 <script src="app.js"></script>
 </body>

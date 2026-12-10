@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Plano de corte grátis para MDF e compensado: lista de corte</title>
+  <meta name="description" content="Calculadora de plano de corte grátis, no navegador. Digite até 20 medidas de peça e a espessura da serra e receba o desenho de cada chapa, com desperdício e sobras, pronto para imprimir.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-itunes-app" content="app-id=6818040854">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MubarakLab">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Plano de corte para chapas, grátis">
+  <meta property="og:description" content="Distribua até 20 medidas de peça em chapas de MDF ou compensado, com a espessura da sua serra. Funciona no navegador; nada é enviado.">
+  <meta property="og:url" content="https://mubaraklabs.com/pt-br/lista-de-corte/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Plano de corte para chapas, grátis">
+  <meta name="twitter:description" content="Distribua até 20 medidas de peça em chapas de MDF ou compensado, com a espessura da sua serra. Funciona no navegador; nada é enviado.">
+  <link rel="canonical" href="https://mubaraklabs.com/pt-br/lista-de-corte/">
+  <link rel="alternate" hreflang="en" href="https://mubaraklabs.com/plywood-cut-list/">
+  <link rel="alternate" hreflang="es" href="https://mubaraklabs.com/es/lista-de-corte/">
+  <link rel="alternate" hreflang="pt-BR" href="https://mubaraklabs.com/pt-br/lista-de-corte/">
+  <link rel="alternate" hreflang="x-default" href="https://mubaraklabs.com/plywood-cut-list/">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../plywood-cut-list/cut-list.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora de plano de corte",
+  "url": "https://mubaraklabs.com/pt-br/lista-de-corte/",
+  "description": "Calculadora grátis de plano de corte para MDF, MDP, compensado e outras chapas. Distribui até 20 medidas de peça em um tamanho de chapa, conta a espessura da serra e imprime o plano. Funciona no navegador e não envia nada.",
+  "inLanguage": "pt-BR",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Qualquer navegador moderno",
+  "browserRequirements": "Requer JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MubarakLab",
+    "url": "https://mubaraklabs.com/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "pt-BR",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Este é o melhor aproveitamento possível?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não necessariamente. A página testa algumas dezenas de combinações de ordem e posição, fica com a que usa menos chapas e mostra o resultado. É uma busca rápida, não uma garantia: uma pessoa com paciência ou um programa mais lento às vezes consegue algo melhor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como a espessura da serra é contada?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cada corte consome a espessura da serra. Entre duas peças vizinhas fica pelo menos esse espaço, e a medida das sobras é o que resta depois do corte. Uma peça que chega exatamente à borda da chapa não precisa de corte naquele lado. A página não refila as bordas de fábrica: se as da sua chapa estiverem danificadas, digite uma medida de chapa um pouco menor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Dá para cortar com serra de bancada ou serra circular com trilho?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. Todos os cortes são retos e vão de ponta a ponta da parte que dividem (corte guilhotina). Isso serve para serra de bancada, serra circular com trilho, esquadrejadeira e seccionadora. A página não informa a ordem dos cortes, então planeje os primeiros cortes longos antes de começar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ela considera o sentido do veio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Só de um jeito simples: desmarque “As peças podem girar 90°” e o comprimento de cada peça acompanha o comprimento da chapa. Aqui não dá para definir o veio peça por peça."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ela desconta a fita de borda?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. Digite a medida que vai cortar, antes de colar a fita. Por exemplo, para uma prateleira de 300 mm de largura com fita de 1 mm na frente, digite 299 mm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Minhas peças são enviadas ou guardadas em algum lugar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não são enviadas. O cálculo é feito por JavaScript nesta aba, e a página não faz nenhuma conexão depois de carregar. Os últimos dados ficam no armazenamento local deste navegador para a próxima vez; se você limpar os dados do navegador, eles somem."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/json" id="tool-strings">
+{
+  "page": {
+    "units": "mm",
+    "preset": "2750x1850",
+    "example": {
+      "mm": [
+        {
+          "label": "Lateral",
+          "length": "1800",
+          "width": "300",
+          "qty": "4"
+        },
+        {
+          "label": "Base e tampo",
+          "length": "764",
+          "width": "300",
+          "qty": "4"
+        },
+        {
+          "label": "Prateleira",
+          "length": "764",
+          "width": "290",
+          "qty": "6"
+        },
+        {
+          "label": "Rodapé",
+          "length": "764",
+          "width": "80",
+          "qty": "2"
+        }
+      ],
+      "in": [
+        {
+          "label": "Lateral",
+          "length": "70 7/8",
+          "width": "11 3/4",
+          "qty": "4"
+        },
+        {
+          "label": "Base e tampo",
+          "length": "30",
+          "width": "11 3/4",
+          "qty": "4"
+        },
+        {
+          "label": "Prateleira",
+          "length": "30",
+          "width": "11 3/8",
+          "qty": "6"
+        },
+        {
+          "label": "Rodapé",
+          "length": "30",
+          "width": "3 1/8",
+          "qty": "2"
+        }
+      ]
+    }
+  },
+  "unitIn": "pol",
+  "unitMm": "mm",
+  "rowCount": "({n} de {max})",
+  "partN": "Peça {n}",
+  "fieldLabel": "Peça {n}: nome",
+  "fieldLength": "Peça {n}: comprimento",
+  "fieldWidth": "Peça {n}: largura",
+  "fieldQty": "Peça {n}: quantidade",
+  "removePart": "Remover a peça {n}",
+  "removePartNamed": "Remover a peça {n} ({label})",
+  "removedPart": "Peça {n} removida.",
+  "removedPartNamed": "Peça {n} ({label}) removida.",
+  "switchedMm": "Agora em milímetros. As medidas foram arredondadas para múltiplos de {step} mm.",
+  "switchedIn": "Agora em polegadas. As medidas foram arredondadas para múltiplos de 1/16 de polegada.",
+  "exampleLoaded": "Exemplo das estantes carregado.",
+  "cleared": "Lista de peças apagada.",
+  "errSheet": "Digite o comprimento e a largura da chapa.",
+  "errKerf": "Digite a espessura da serra em números, por exemplo {example}.",
+  "errKerfLarge": "A espessura da serra parece grande demais para esta chapa.",
+  "errParts": "Confira estas linhas: {rows}. Comprimento e largura devem ser números maiores que zero, e a quantidade, um número inteiro de 1 a {max}.",
+  "errUnclear": "“{text}” não está claro: se forem {plain} mm, escreva sem separador de milhar.",
+  "fixSheet": "Corrija os dados da chapa para ver o plano.",
+  "addOnePart": "Adicione pelo menos uma peça com comprimento e largura.",
+  "pieces": {
+    "one": "{n} peça",
+    "other": "{n} peças"
+  },
+  "sheets": {
+    "one": "{n} chapa",
+    "other": "{n} chapas"
+  },
+  "offcuts": {
+    "one": "{n} sobra",
+    "other": "{n} sobras"
+  },
+  "percent": "{n}%",
+  "statusLayout": "{pieces} em {sheets}, {waste} de desperdício.",
+  "statusNone": "Nenhuma peça cabe nesta chapa.",
+  "statusOversize": {
+    "one": "{n} peça é maior que a chapa.",
+    "other": "{n} peças são maiores que a chapa."
+  },
+  "printSummary": "Chapa de {size} {unit} (comprimento × largura) · espessura da serra {kerf} {unit} · {turn} · {date}",
+  "turnOn": "as peças podem girar 90°",
+  "turnOff": "o comprimento das peças acompanha o da chapa",
+  "notPlaced": "Fora do plano: não cabe na chapa de {size} {unit} em nenhum sentido.",
+  "notPlacedNoTurn": "Fora do plano: não cabe na chapa de {size} {unit} (o giro está desativado).",
+  "oversizeItem": "Peça {n}, {label}: {size} {unit} × {qty}",
+  "statSheets": {
+    "one": "chapa",
+    "other": "chapas"
+  },
+  "statPieces": {
+    "one": "peça no plano",
+    "other": "peças no plano"
+  },
+  "statWaste": "desperdício",
+  "statOffcuts": {
+    "one": "sobra ≥ {min} {unit}",
+    "other": "sobras ≥ {min} {unit}"
+  },
+  "noneFit": "Nenhuma peça cabe nesta chapa.",
+  "sheetOf": "Chapa {n} de {total}",
+  "sheetUsed": "{used} de aproveitamento · {pieces}",
+  "legendPart": "Peça (nome e comprimento × largura)",
+  "legendOffcut": "Sobra",
+  "legendTurned": "↻ girada 90°",
+  "tableCaption": "Peças da chapa {n} ({unit}; posição a partir do canto superior esquerdo)",
+  "thPart": "Peça",
+  "thLabel": "Nome",
+  "thSize": "Comprimento × largura",
+  "thLeft": "Da esquerda",
+  "thTop": "De cima",
+  "thTurned": "Girada",
+  "yes": "Sim",
+  "no": "Não",
+  "thLength": "Comprimento ({unit})",
+  "thWidth": "Largura ({unit})",
+  "thQty": "Qtd.",
+  "thPlaced": "No plano",
+  "thSheet": "Chapa",
+  "tooLarge": "{n} (não cabe)",
+  "offcutList": "Sobras (lado maior × lado menor, {unit}): {list}.",
+  "offcutNone": "Esta chapa não deixa sobras de {min} {unit} ou mais.",
+  "svgTitle": "Plano da chapa {n}",
+  "svgDesc": "Chapa de {size} {unit} com {pieces} e {offcuts}. A tabela abaixo mostra cada peça e sua posição.",
+  "piece": "{label} {size} {unit}",
+  "pieceTurned": "{label} {size} {unit}, girada"
+}
+  </script>
+  <script src="../../assets/tool-i18n.js" defer></script>
+  <script src="../../plywood-cut-list/packer.js" defer></script>
+  <script src="../../plywood-cut-list/numbers.js" defer></script>
+  <script src="../../plywood-cut-list/app.js" defer></script>
+</head>
+<body class="cutlist-site">
+  <a class="skip-link" href="#main">Ir para o conteúdo</a>
+  <main id="main" class="wrap cutlist-wrap" tabindex="-1">
+    <header class="no-print">
+      <p><a href="../../" hreflang="en">MubarakLab</a></p>
+      <nav class="lang-nav no-print" aria-label="Idioma">
+        <a href="../../plywood-cut-list/" lang="en" hreflang="en">English</a>
+        <a href="../../es/lista-de-corte/" lang="es" hreflang="es">Español</a>
+        <span lang="pt-BR" aria-current="page">Português (Brasil)</span>
+      </nav>
+      <h1>Lista e plano de corte para chapas</h1>
+      <p class="tagline">Distribua suas peças em chapas inteiras, contando a espessura da serra em cada corte.</p>
+      <p>Grátis e sem cadastro. Tudo funciona nesta aba do navegador: suas peças nunca são enviadas, e a página não usa rastreamento nem cookies. Os últimos dados digitados ficam só neste navegador.</p>
+    </header>
+
+    <form id="cut-form" class="no-print" novalidate aria-describedby="form-status">
+      <fieldset class="cl-fieldset">
+        <legend>Chapa</legend>
+        <div class="cl-grid">
+          <div class="cl-field">
+            <span class="cl-label" id="units-label">Unidades</span>
+            <div class="cl-segment" role="radiogroup" aria-labelledby="units-label">
+              <label><input type="radio" name="units" value="mm" checked> Milímetros</label>
+              <label><input type="radio" name="units" value="in"> Polegadas</label>
+            </div>
+          </div>
+          <div class="cl-field">
+            <label class="cl-label" for="sheet-preset">Medida da chapa</label>
+            <select id="sheet-preset" name="preset" aria-describedby="preset-hint">
+              <option value="2750x1850">2750 × 1850 mm (comum em MDF)</option>
+              <option value="4x8">2440 × 1220 mm (comum em compensado)</option>
+              <option value="custom">Outra medida</option>
+            </select>
+            <p class="cl-hint" id="preset-hint">A medida muda conforme o fabricante. Meça a sua chapa antes de cortar.</p>
+          </div>
+          <div class="cl-field">
+            <label class="cl-label" for="sheet-length">Comprimento da chapa <span class="unit-tag"></span></label>
+            <input id="sheet-length" name="sheetLength" type="text" inputmode="decimal" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="cl-field">
+            <label class="cl-label" for="sheet-width">Largura da chapa <span class="unit-tag"></span></label>
+            <input id="sheet-width" name="sheetWidth" type="text" inputmode="decimal" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="cl-field">
+            <label class="cl-label" for="kerf">Espessura da serra (kerf) <span class="unit-tag"></span></label>
+            <input id="kerf" name="kerf" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="kerf-hint">
+            <p class="cl-hint" id="kerf-hint">O mais comum: 3 mm ou 1/8 de polegada. Use 0 para não contar.</p>
+          </div>
+          <div class="cl-field cl-check">
+            <label><input id="allow-rotate" name="allowRotate" type="checkbox" checked> As peças podem girar 90°</label>
+            <p class="cl-hint">Desmarque para manter o comprimento de cada peça no comprimento da chapa.</p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="cl-fieldset">
+        <legend>Peças <span class="cl-count" id="part-count"></span></legend>
+        <p class="cl-hint" id="parts-hint">Use vírgula ou ponto para os decimais. Em polegadas, também valem frações, como <code>23 1/2</code>. Até 20 linhas.</p>
+        <div class="cl-table-scroll">
+          <table class="cl-parts-input">
+            <caption class="visually-hidden">Peças para cortar</caption>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Nome</th>
+                <th scope="col">Comprimento <span class="unit-tag"></span></th>
+                <th scope="col">Largura <span class="unit-tag"></span></th>
+                <th scope="col">Qtd.</th>
+                <th scope="col"><span class="visually-hidden">Remover</span></th>
+              </tr>
+            </thead>
+            <tbody id="parts-body"></tbody>
+          </table>
+        </div>
+        <div class="cl-actions">
+          <button type="button" id="add-part" class="cl-btn">Adicionar peça</button>
+          <button type="button" id="load-example" class="cl-btn cl-btn-quiet">Carregar o exemplo das estantes</button>
+          <button type="button" id="clear-parts" class="cl-btn cl-btn-quiet">Limpar peças</button>
+        </div>
+      </fieldset>
+
+      <div class="cl-actions">
+        <button type="submit" class="cl-btn cl-btn-primary">Gerar plano de corte</button>
+        <button type="button" id="print-btn" class="cl-btn">Imprimir o plano</button>
+      </div>
+      <p id="form-status" class="cl-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <section id="results" aria-labelledby="results-heading" class="cl-results">
+      <h2 id="results-heading">Plano de corte</h2>
+      <p class="print-only" id="print-summary"></p>
+      <div id="oversize" role="alert"></div>
+      <div id="summary" class="cl-summary"></div>
+      <div id="sheets"></div>
+      <h3 id="parts-list-heading">Lista de peças</h3>
+      <div class="cl-table-scroll">
+        <table class="cl-table" id="parts-list" aria-labelledby="parts-list-heading"></table>
+      </div>
+      <p class="cl-hint">O plano vem de uma busca rápida e não garante o melhor resultado possível. Os desenhos estão em escala, mas não são gabaritos em tamanho real: meça e marque cada peça na chapa antes de cortar.</p>
+      <p class="print-only">Feito com a calculadora grátis de plano de corte de mubaraklabs.com/pt-br/lista-de-corte/</p>
+    </section>
+
+    <section class="no-print" aria-labelledby="what-heading">
+      <h2 id="what-heading">O que esta calculadora faz</h2>
+      <p>Você informa a medida de uma chapa, a espessura da serra e uma lista de peças retangulares. Ela diz quantas chapas são necessárias, desenha onde fica cada peça, dá a posição a partir do canto da chapa e lista as sobras que vale a pena guardar.</p>
+      <p>Serve para laterais, prateleiras, gavetas e qualquer outra peça cortada de MDF, MDP ou compensado.</p>
+    </section>
+
+    <section class="no-print" aria-labelledby="steps-heading">
+      <h2 id="steps-heading">Como usar</h2>
+      <ol>
+        <li>Escolha milímetros ou polegadas e depois a medida da chapa. Use “Outra medida” se a sua for diferente ou se quiser aproveitar um retalho.</li>
+        <li>Digite a espessura da serra: a largura de madeira que o disco transforma em pó. Se não souber, faça um corte em um retalho e meça a largura do rasgo.</li>
+        <li>Adicione uma linha por peça, com a quantidade. Digite a medida que vai cortar. Se a peça levar fita de borda, desconte antes a espessura da fita.</li>
+        <li>Se o sentido do veio importa, digite como comprimento a medida que acompanha o veio (quase sempre no comprimento da chapa) e desmarque “As peças podem girar 90°”.</li>
+        <li>Imprima o plano e confira cada medida com o seu desenho antes de cortar.</li>
+      </ol>
+    </section>
+
+    <section class="no-print" aria-labelledby="example-heading">
+      <h2 id="example-heading">Exemplo: duas estantes em uma chapa</h2>
+      <p>O botão de exemplo carrega duas estantes iguais: quatro laterais de 1800 × 300 mm, quatro peças de base e tampo de 764 × 300 mm, seis prateleiras de 764 × 290 mm e dois rodapés de 764 × 80 mm. Com 3 mm de espessura da serra, as 16 peças cabem em uma chapa de 2750 × 1850 mm, com cerca de 11% de desperdício. A maior sobra mede 764 × 462 mm.</p>
+      <p>Agora desmarque “As peças podem girar 90°”. Com todas as peças no mesmo sentido, uma delas fica de fora e a calculadora pede uma segunda chapa. É bom saber disso antes de comprar o material.</p>
+    </section>
+
+    <section class="no-print" aria-labelledby="limits-heading">
+      <h2 id="limits-heading">O que ela não faz</h2>
+      <ul>
+        <li>Trabalha com uma medida de chapa por vez, com até 20 linhas e 50 peças por linha.</li>
+        <li>Aceita só retângulos: nada de curvas ou ângulos. Também não calcula tábuas e sarrafos em que só se corta o comprimento.</li>
+        <li>Não desconta o refilo das bordas de fábrica nem informa a ordem dos cortes.</li>
+        <li>Encontra um bom plano rapidamente, mas não prova que não exista outro melhor.</li>
+      </ul>
+    </section>
+
+    <section class="card cl-funnel no-print" aria-labelledby="funnel-heading">
+      <h2 id="funnel-heading">Para trabalhos maiores: Kerfwise para iPhone</h2>
+      <p>O Kerfwise é o nosso app de planos de corte para iPhone (iOS 26 ou posterior). Ele faz o que esta página não faz:</p>
+      <ul>
+        <li>Combina no mesmo projeto chapas, tábuas e sobras de medidas diferentes, inclusive tábuas e sarrafos em que só se corta o comprimento.</li>
+        <li>Permite definir o sentido do veio, o refilo das bordas e quais peças podem girar.</li>
+        <li>Mostra a ordem dos cortes e guarda o plano no celular para usar na oficina.</li>
+      </ul>
+      <p><strong>Grátis:</strong> um projeto ativo por vez, com o plano completo: desenhos, ordem dos cortes e PDF. Cada página do PDF traz uma linha discreta com o nome Kerfwise.</p>
+      <p>O <strong>Kerfwise Pro</strong> é uma compra única, não uma assinatura. Ele libera projetos ilimitados, reserva de estoque, registro dos cortes reais e das sobras guardadas, arquivos CSV, folhas de etiquetas com QR Code e PDFs sem o nome Kerfwise. O teste de 7 dias é grátis e termina sozinho. Veja na App Store o preço no seu país.</p>
+      <!-- app-language-note: remove when the app ships in this language -->
+      <p>Por enquanto, os textos dentro do app estão em inglês.</p>
+      <p><a class="store-badge" href="https://apps.apple.com/app/apple-store/id6818040854?pt=127572059&amp;ct=webtool-kerfwise-pt-202612&amp;mt=8"><span class="store-badge-label"><span class="store-badge-small">Baixe o Kerfwise na</span><span class="store-badge-big">App Store</span></span></a></p>
+      <p><a href="../../kerfwise/" hreflang="en">Mais sobre o Kerfwise (em inglês) →</a></p>
+    </section>
+
+    <section class="faq no-print" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Perguntas</h2>
+      <details>
+        <summary>Este é o melhor aproveitamento possível?</summary>
+        <p>Não necessariamente. A página testa algumas dezenas de combinações de ordem e posição, fica com a que usa menos chapas e mostra o resultado. É uma busca rápida, não uma garantia: uma pessoa com paciência ou um programa mais lento às vezes consegue algo melhor.</p>
+      </details>
+      <details>
+        <summary>Como a espessura da serra é contada?</summary>
+        <p>Cada corte consome a espessura da serra. Entre duas peças vizinhas fica pelo menos esse espaço, e a medida das sobras é o que resta depois do corte. Uma peça que chega exatamente à borda da chapa não precisa de corte naquele lado. A página não refila as bordas de fábrica: se as da sua chapa estiverem danificadas, digite uma medida de chapa um pouco menor.</p>
+      </details>
+      <details>
+        <summary>Dá para cortar com serra de bancada ou serra circular com trilho?</summary>
+        <p>Sim. Todos os cortes são retos e vão de ponta a ponta da parte que dividem (corte guilhotina). Isso serve para serra de bancada, serra circular com trilho, esquadrejadeira e seccionadora. A página não informa a ordem dos cortes, então planeje os primeiros cortes longos antes de começar.</p>
+      </details>
+      <details>
+        <summary>Ela considera o sentido do veio?</summary>
+        <p>Só de um jeito simples: desmarque “As peças podem girar 90°” e o comprimento de cada peça acompanha o comprimento da chapa. Aqui não dá para definir o veio peça por peça.</p>
+      </details>
+      <details>
+        <summary>Ela desconta a fita de borda?</summary>
+        <p>Não. Digite a medida que vai cortar, antes de colar a fita. Por exemplo, para uma prateleira de 300 mm de largura com fita de 1 mm na frente, digite 299 mm.</p>
+      </details>
+      <details>
+        <summary>Minhas peças são enviadas ou guardadas em algum lugar?</summary>
+        <p>Não são enviadas. O cálculo é feito por JavaScript nesta aba, e a página não faz nenhuma conexão depois de carregar. Os últimos dados ficam no armazenamento local deste navegador para a próxima vez; se você limpar os dados do navegador, eles somem.</p>
+      </details>
+    </section>
+
+    <footer class="no-print">
+      <nav class="site-nav" aria-label="Rodapé"><a href="../../" hreflang="en">MubarakLab</a><a href="../../kerfwise/" hreflang="en">Kerfwise</a></nav>
+      <p>&copy; 2026 Mubarak Almahmeed &middot; MubarakLab</p>
+    </footer>
+  </main>
+
+  <template id="part-row">
+    <tr>
+      <th scope="row" class="cl-rownum"></th>
+      <td><label class="visually-hidden" data-for="label"></label><input data-field="label" type="text" maxlength="40" autocomplete="off"></td>
+      <td><label class="visually-hidden" data-for="length"></label><input data-field="length" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"></td>
+      <td><label class="visually-hidden" data-for="width"></label><input data-field="width" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"></td>
+      <td><label class="visually-hidden" data-for="qty"></label><input data-field="qty" type="number" min="1" max="50" step="1" inputmode="numeric"></td>
+      <td><button type="button" class="cl-remove" data-action="remove">Remover</button></td>
+    </tr>
+  </template>
+</body>
+</html>

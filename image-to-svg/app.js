@@ -2,11 +2,17 @@
  * Everything happens on this device: the picture is read with the File API,
  * drawn to a canvas, traced by tracer.js (in a Web Worker when available) and
  * saved through a Blob URL. There is no upload or network code here, and the
- * page's Content Security Policy blocks network connections. */
+ * page's Content Security Policy blocks network connections.
+ * All display text comes from the page's #tool-strings block (tool-i18n.js),
+ * so every language version shares this file. */
 (function () {
   'use strict';
 
   var Tracer = window.ImageToSvgTracer;
+  var I18n = window.ToolI18n.fromPage(document, window.navigator);
+  var t = I18n.t, count = I18n.count;
+  /* The worker sits next to this file, whichever page loaded it. */
+  var WORKER_URL = document.currentScript.src.replace(/app\.js(\?.*)?$/, 'tracer-worker.js');
   var STORE_KEY = 'mubaraklabs.image-to-svg.settings.v1';
   var DEFAULTS = {
     colors: 1, threshold: 128, threshold2: 200, invert: false,
@@ -77,11 +83,11 @@
     el.thresholdOut.value = el.threshold.value;
     el.threshold2Out.value = el.threshold2.value;
     var sp = Number(el.despeckle.value);
-    el.despeckleOut.value = sp === 0 ? 'off' : sp + ' px';
+    el.despeckleOut.value = sp === 0 ? t('speckOff') : sp + ' px';
     var two = Number(settings.colors) === 2;
     el.twoColor.hidden = !two;
-    el.thresholdLabel.textContent = two ? 'Dark layer threshold' : 'Threshold';
-    el.color1Label.textContent = two ? 'Front layer color' : 'Shape color';
+    el.thresholdLabel.textContent = t(two ? 'thresholdDark' : 'threshold');
+    el.color1Label.textContent = t(two ? 'colorFront' : 'colorShape');
   }
   function traceOptions() {
     return {
@@ -94,7 +100,7 @@
       tolerance: Number(settings.detail) || 1,
       color1: settings.color1,
       color2: settings.color2,
-      title: source ? source.name + ' (traced)' : 'Traced image'
+      title: source ? t('tracedName', { name: source.name }) : t('tracedImage')
     };
   }
 
@@ -102,11 +108,11 @@
   function startWorker() {
     if (!window.Worker) return;
     try {
-      worker = new Worker('tracer-worker.js');
+      worker = new Worker(WORKER_URL);
       worker.onmessage = function (e) {
         var m = e.data;
         if (m.id !== jobId) return;
-        if (m.ok) showResult(m.result); else fail('Tracing failed: ' + m.error);
+        if (m.ok) showResult(m.result); else fail(t('traceFailed'));
       };
       worker.onerror = function () {
         worker = null;
@@ -130,14 +136,14 @@
   function runTrace() {
     var id = ++jobId;
     var opts = traceOptions();
-    setStatus('Tracing…');
+    setStatus(t('tracing'));
     el.work.setAttribute('aria-busy', 'true');
     if (worker) {
       worker.postMessage({ type: 'trace', id: id, options: opts });
     } else {
       setTimeout(function () {
         if (id !== jobId) return;
-        try { showResult(Tracer.trace(source.imageData, opts)); } catch (e) { fail('Tracing failed: ' + e.message); }
+        try { showResult(Tracer.trace(source.imageData, opts)); } catch (e) { fail(t('traceFailed')); }
       }, 0);
     }
   }
@@ -148,17 +154,19 @@
     if (resultUrl) URL.revokeObjectURL(resultUrl);
     resultUrl = URL.createObjectURL(blob);
     el.result.src = resultUrl;
-    el.result.alt = 'SVG trace preview of ' + source.name + ': ' + r.shapes + ' filled ' +
-      plural(r.shapes, 'shape') + ' with ' + r.holes + ' ' + plural(r.holes, 'hole') + '.';
+    var found = { name: source.name, shapes: count('shapes', r.shapes), holes: count('holes', r.holes) };
+    el.result.alt = t('resultAlt', found);
     el.download.href = resultUrl;
-    el.download.download = safeName(source.name) + '-traced.svg';
+    el.download.download = safeName(source.name) + t('fileSuffix') + '.svg';
     el.download.removeAttribute('aria-disabled');
     el.download.classList.remove('is-disabled');
     var kb = blob.size / 1024;
-    el.stats.textContent = r.shapes + ' ' + plural(r.shapes, 'shape') + ', ' + r.holes + ' ' + plural(r.holes, 'hole') +
-      ', ' + r.nodes + ' nodes · ' + (kb < 1024 ? kb.toFixed(1) + ' KB' : (kb / 1024).toFixed(2) + ' MB') +
-      ' · ' + r.width + ' × ' + r.height + ' px';
-    setStatus(r.shapes === 0 ? 'No shapes found. Try moving the threshold or switching Invert.' : 'Trace ready. Download the SVG when it looks right.');
+    el.stats.textContent = t('stats', {
+      shapes: found.shapes, holes: found.holes, nodes: count('nodes', r.nodes),
+      size: kb < 1024 ? I18n.num(kb, 1) + ' ' + t('kb') : I18n.num(kb / 1024, 2) + ' ' + t('mb'),
+      w: r.width, h: r.height
+    });
+    setStatus(t(r.shapes === 0 ? 'noShapes' : 'ready'));
   }
 
   function fail(msg) {
@@ -170,23 +178,23 @@
   function loadFile(file) {
     if (!file) return;
     if (file.type && file.type.indexOf('image/') !== 0) {
-      setStatus('That file is not an image. Choose a JPEG, PNG, WebP or GIF picture.');
+      setStatus(t('notImage'));
       return;
     }
     if (originalUrl) URL.revokeObjectURL(originalUrl);
     originalUrl = URL.createObjectURL(file);
     var img = new Image();
-    img.onload = function () { useImage(img, file.name || 'image'); };
+    img.onload = function () { useImage(img, file.name || t('imageName')); };
     img.onerror = function () {
-      setStatus('This browser cannot open that file. Try saving it as a JPEG or PNG first.');
+      setStatus(t('cannotOpen'));
     };
-    setStatus('Opening ' + (file.name || 'image') + '…');
+    setStatus(t('opening', { name: file.name || t('imageName') }));
     img.src = originalUrl;
   }
 
   function useImage(img, name) {
     var w0 = img.naturalWidth, h0 = img.naturalHeight;
-    if (!w0 || !h0) { setStatus('That image has no pixels to trace.'); return; }
+    if (!w0 || !h0) { setStatus(t('noPixels')); return; }
     var fit = Tracer.fitSize(w0, h0, Tracer.MAX_SIDE);
     var canvas = document.createElement('canvas');
     canvas.width = fit.width;
@@ -195,13 +203,11 @@
     ctx.drawImage(img, 0, 0, fit.width, fit.height);
     var data;
     try { data = ctx.getImageData(0, 0, fit.width, fit.height); }
-    catch (e) { setStatus('This browser would not let the page read that image.'); return; }
+    catch (e) { setStatus(t('readBlocked')); return; }
     source = { imageData: data, name: name };
     el.original.src = img.src;
-    el.original.alt = 'Original image: ' + name;
-    el.sizeNote.textContent = fit.scaled
-      ? 'Resized from ' + w0 + ' × ' + h0 + ' to ' + fit.width + ' × ' + fit.height + ' px (the 1600 px cap on the long side).'
-      : 'Traced at its full size, ' + w0 + ' × ' + h0 + ' px (within the 1600 px cap).';
+    el.original.alt = t('originalAlt', { name: name });
+    el.sizeNote.textContent = t(fit.scaled ? 'resized' : 'fullSize', { w0: w0, h0: h0, w: fit.width, h: fit.height });
     el.work.hidden = false;
     sendImage();
     scheduleTrace(0);
@@ -231,28 +237,28 @@
     c.toBlob(function (blob) {
       if (!blob) return;
       var file;
-      try { file = new File([blob], 'sample.png', { type: 'image/png' }); }
-      catch (e) { file = blob; file.name = 'sample.png'; }
+      try { file = new File([blob], t('sampleName') + '.png', { type: 'image/png' }); }
+      catch (e) { file = blob; file.name = t('sampleName') + '.png'; }
       loadFile(file);
     }, 'image/png');
   }
 
   /* ---------- helpers ---------- */
-  function setStatus(t) { el.status.textContent = t; }
-  function plural(n, word) { return n === 1 ? word : word + 's'; }
+  function setStatus(text) { el.status.textContent = text; }
+  /* Keeps letters of any script, so a Japanese or accented name survives. */
   function safeName(name) {
-    var base = String(name).replace(/\.[^.]+$/, '').replace(/[^\w\-]+/g, '-').replace(/^-+|-+$/g, '');
-    return (base || 'image').slice(0, 60);
+    var base = String(name).replace(/\.[^.]+$/, '').replace(/[^\p{L}\p{M}\p{N}_\-]+/gu, '-').replace(/^-+|-+$/g, '');
+    return (base || t('imageName')).slice(0, 60);
   }
 
   /* ---------- events ---------- */
   el.file.addEventListener('change', function () { loadFile(el.file.files && el.file.files[0]); el.file.value = ''; });
   el.sample.addEventListener('click', useSample);
-  ['dragenter', 'dragover'].forEach(function (t) {
-    el.drop.addEventListener(t, function (e) { e.preventDefault(); el.drop.classList.add('is-over'); });
+  ['dragenter', 'dragover'].forEach(function (type) {
+    el.drop.addEventListener(type, function (e) { e.preventDefault(); el.drop.classList.add('is-over'); });
   });
-  ['dragleave', 'drop'].forEach(function (t) {
-    el.drop.addEventListener(t, function () { el.drop.classList.remove('is-over'); });
+  ['dragleave', 'drop'].forEach(function (type) {
+    el.drop.addEventListener(type, function () { el.drop.classList.remove('is-over'); });
   });
   el.drop.addEventListener('drop', function (e) {
     e.preventDefault();

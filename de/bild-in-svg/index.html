@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<title>Bild in SVG umwandeln: kostenlos und ohne Upload</title>
+<meta name="description" content="JPG oder PNG kostenlos in SVG umwandeln, direkt im Browser. Dein Bild wird nicht hochgeladen. Ein oder zwei Farben, Schwellenwert, Umkehren und Flecken entfernen, dann das SVG herunterladen.">
+<meta name="apple-itunes-app" content="app-id=6819163438">
+<link rel="canonical" href="https://mubaraklabs.com/de/bild-in-svg/">
+<link rel="alternate" hreflang="en" href="https://mubaraklabs.com/image-to-svg/">
+<link rel="alternate" hreflang="de" href="https://mubaraklabs.com/de/bild-in-svg/">
+<link rel="alternate" hreflang="fr" href="https://mubaraklabs.com/fr/image-en-svg/">
+<link rel="alternate" hreflang="es" href="https://mubaraklabs.com/es/imagen-a-svg/">
+<link rel="alternate" hreflang="pt-BR" href="https://mubaraklabs.com/pt-br/imagem-para-svg/">
+<link rel="alternate" hreflang="ja" href="https://mubaraklabs.com/ja/image-to-svg/">
+<link rel="alternate" hreflang="x-default" href="https://mubaraklabs.com/image-to-svg/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MubarakLab">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Bild in SVG umwandeln (ohne Upload)">
+<meta property="og:description" content="Zeichne ein Bild im Browser als SVG nach. Das Bild verlässt dein Gerät nicht.">
+<meta property="og:url" content="https://mubaraklabs.com/de/bild-in-svg/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Bild in SVG umwandeln (ohne Upload)">
+<meta name="twitter:description" content="Zeichne ein Bild im Browser als SVG nach. Das Bild verlässt dein Gerät nicht.">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../image-to-svg/image-to-svg.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Bild in SVG umwandeln",
+  "url": "https://mubaraklabs.com/de/bild-in-svg/",
+  "description": "Kostenloses Werkzeug, das Bilder im Browser als SVG nachzeichnet. Das Bild wird auf dem Gerät verarbeitet und nie hochgeladen.",
+  "inLanguage": "de",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Jeder aktuelle Webbrowser",
+  "browserRequirements": "Benötigt JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MubarakLab",
+    "url": "https://mubaraklabs.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "de",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wird mein Bild irgendwohin hochgeladen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Die Seite liest dein Bild in deinem Browser, zeichnet es mit JavaScript auf deinem Gerät nach und speichert das SVG direkt aus dem Arbeitsspeicher. Sie enthält keinen Code zum Hochladen, und ihre Sicherheitsrichtlinie verhindert, dass sie Netzwerkverbindungen öffnet. Ist die Seite einmal geladen, funktioniert der Konverter auch offline."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ist das kostenlos, und welche Grenzen gibt es?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, es ist kostenlos: ohne Konto, ohne Wasserzeichen und ohne Tageslimit. Damit es schnell bleibt, werden Bilder vor dem Nachzeichnen auf 1600 Pixel an der langen Seite verkleinert. Das Ergebnis hat eine oder zwei Farben."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Funktioniert das SVG mit meinem Schneideplotter oder meiner Lasersoftware?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Die Datei ist ein einfaches SVG aus gefüllten Pfaden. Grafik- und Schneideprogramme, die SVG importieren, können es öffnen. Die Größe steht in Pixeln, nicht in Millimetern oder Zoll. Stelle sie also nach dem Import ein und schneide zuerst ein kleines Probestück."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welche Bilder eignen sich am besten?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Motive mit starkem Kontrast: Tuschezeichnungen, Logos, Silhouetten und saubere Scans. Bei Fotos musst du meist den Schwellenwert verschieben und Flecken entfernen. Welche Dateitypen sich öffnen lassen, hängt von deinem Browser ab; JPEG, PNG, WebP und GIF funktionieren in aktuellen Browsern."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Sind Mittellinien oder mehr als zwei Farben möglich?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Die Seite zeichnet die Konturen gefüllter Formen in einer oder zwei Farben nach. Einzelne Striche entlang der Mittellinie erzeugt sie nicht. Für bis zu sechs Farben auf getrennten Ebenen und echte Maße ist die iPhone-App Stencilsmith gedacht."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/json" id="tool-strings">
+{
+  "speckOff": "aus",
+  "threshold": "Schwellenwert",
+  "thresholdDark": "Schwellenwert der vorderen Ebene",
+  "colorShape": "Farbe der Form",
+  "colorFront": "Farbe der vorderen Ebene",
+  "tracedName": "{name} (nachgezeichnet)",
+  "tracedImage": "Nachgezeichnetes Bild",
+  "tracing": "Wird nachgezeichnet …",
+  "traceFailed": "Das Nachzeichnen ist fehlgeschlagen. Versuche es mit einem kleineren Bild oder lade die Seite neu.",
+  "shapes": {
+    "one": "{n} Form",
+    "other": "{n} Formen"
+  },
+  "holes": {
+    "one": "{n} Loch",
+    "other": "{n} Löcher"
+  },
+  "nodes": {
+    "one": "{n} Knoten",
+    "other": "{n} Knoten"
+  },
+  "resultAlt": "Vorschau der SVG-Nachzeichnung von {name}: {shapes}, {holes}.",
+  "stats": "{shapes}, {holes}, {nodes} · {size} · {w} × {h} px",
+  "kb": "KB",
+  "mb": "MB",
+  "noShapes": "Keine Formen gefunden. Verschiebe den Schwellenwert oder schalte „Umkehren“ um.",
+  "ready": "Die Nachzeichnung ist fertig. Lade das SVG herunter, wenn es passt.",
+  "notImage": "Diese Datei ist kein Bild. Wähle ein JPEG, PNG, WebP oder GIF.",
+  "cannotOpen": "Dieser Browser kann die Datei nicht öffnen. Speichere sie zuerst als JPEG oder PNG.",
+  "opening": "{name} wird geöffnet …",
+  "noPixels": "Dieses Bild enthält keine Pixel zum Nachzeichnen.",
+  "readBlocked": "Dieser Browser hat der Seite nicht erlaubt, das Bild zu lesen.",
+  "originalAlt": "Originalbild: {name}",
+  "resized": "Von {w0} × {h0} auf {w} × {h} px verkleinert (Obergrenze: 1600 px an der langen Seite).",
+  "fullSize": "In voller Größe nachgezeichnet, {w} × {h} px (innerhalb der Obergrenze von 1600 px).",
+  "fileSuffix": "-nachgezeichnet",
+  "sampleName": "beispiel",
+  "imageName": "bild"
+}
+</script>
+</head>
+<body>
+<main class="wrap tool-wrap">
+<header>
+<p><a href="../../" hreflang="en">MubarakLab</a></p>
+<nav class="lang-nav" aria-label="Sprache">
+  <a href="../../image-to-svg/" lang="en" hreflang="en">English</a>
+  <span lang="de" aria-current="page">Deutsch</span>
+  <a href="../../fr/image-en-svg/" lang="fr" hreflang="fr">Français</a>
+  <a href="../../es/imagen-a-svg/" lang="es" hreflang="es">Español</a>
+  <a href="../../pt-br/imagem-para-svg/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+  <a href="../../ja/image-to-svg/" lang="ja" hreflang="ja">日本語</a>
+</nav>
+<h1 class="tool-title">Bild in SVG umwandeln</h1>
+<p class="tagline">Kostenlos, direkt im Browser. <strong>Dein Bild verlässt dein Gerät nicht.</strong></p>
+</header>
+
+<section class="privacy-hook" aria-labelledby="hook-heading">
+<h2 id="hook-heading" class="visually-hidden">Was mit deinem Bild passiert</h2>
+<p><strong>Kein Upload.</strong> Viele Online-Konverter schicken deine Datei an einen Server. Dieser nicht. Die Seite liest dein Bild auf deinem eigenen Handy oder Computer, zeichnet es dort nach und speichert das SVG direkt aus dem Arbeitsspeicher. Sie enthält keinen Code zum Hochladen, und ihre Sicherheitsrichtlinie verhindert, dass sie Netzwerkverbindungen öffnet. Einmal geladen, funktioniert sie sogar offline.</p>
+</section>
+
+<section aria-labelledby="tool-heading">
+<h2 id="tool-heading">1. Bild auswählen</h2>
+<label id="dropzone" class="dropzone" for="file">
+<span class="dropzone-main">Bild auswählen</span>
+<span class="dropzone-sub">oder hierher ziehen oder einfügen. JPEG, PNG, WebP oder GIF; große Bilder werden auf 1600 px an der langen Seite verkleinert.</span>
+<input id="file" class="visually-hidden" type="file" accept="image/*">
+</label>
+<p><button id="sample" class="ghost-button" type="button">Mit Beispielzeichnung testen</button></p>
+<p id="status" class="tool-status" role="status" aria-live="polite">Noch kein Bild. Bei der Auswahl wird nichts verschickt.</p>
+</section>
+
+<section id="workspace" class="workspace" aria-labelledby="adjust-heading" aria-busy="false" hidden>
+<h2 id="adjust-heading">2. Nachzeichnung anpassen</h2>
+<form id="controls" class="controls" novalidate>
+<fieldset class="control-group">
+<legend>Farben</legend>
+<label class="choice"><input type="radio" name="colors" value="1" checked> Eine Farbe</label>
+<label class="choice"><input type="radio" name="colors" value="2"> Zwei Farben</label>
+</fieldset>
+
+<div class="control">
+<label id="threshold-label" for="threshold">Schwellenwert</label>
+<input id="threshold" type="range" min="1" max="254" step="1" value="128" aria-describedby="threshold-help">
+<output id="threshold-out" for="threshold">128</output>
+<p id="threshold-help" class="help">Pixel, die dunkler sind, werden zur Form. Weiter nach rechts schieben, um hellere Linien zu erfassen.</p>
+</div>
+
+<div id="two-color-controls" class="control" hidden>
+<label for="threshold2">Schwellenwert für Mitteltöne</label>
+<input id="threshold2" type="range" min="2" max="255" step="1" value="200" aria-describedby="threshold2-help">
+<output id="threshold2-out" for="threshold2">200</output>
+<p id="threshold2-help" class="help">Bei zwei Farben liegt eine dunkle Ebene über einer Ebene mit Mitteltönen. Pixel, die dunkler als dieser Wert sind, kommen in die hintere Ebene.</p>
+<p class="color-row"><label for="color2">Farbe der hinteren Ebene</label> <input id="color2" type="color" value="#8a8a8a"></p>
+</div>
+
+<p class="color-row"><label id="color1-label" for="color1">Farbe der Form</label> <input id="color1" type="color" value="#111111"></p>
+
+<div class="control">
+<label for="despeckle">Flecken entfernen, die kleiner sind als</label>
+<input id="despeckle" type="range" min="0" max="400" step="1" value="16" aria-describedby="despeckle-help">
+<output id="despeckle-out" for="despeckle">16 px</output>
+<p id="despeckle-help" class="help">Entfernt Staub und füllt winzige Löcher, die kleiner als diese Fläche sind (in Pixeln).</p>
+</div>
+
+<p class="check-row"><label><input id="invert" type="checkbox"> Umkehren (helle Flächen nachzeichnen)</label></p>
+<p class="check-row"><label><input id="smooth" type="checkbox" checked> Kurven glätten (scharfe Ecken bleiben scharf)</label></p>
+
+<div class="control">
+<label for="detail">Detailgrad</label>
+<select id="detail">
+<option value="0.6">Fein (mehr Knoten)</option>
+<option value="1" selected>Normal</option>
+<option value="2">Grob (weniger Knoten)</option>
+</select>
+</div>
+
+<p><button id="reset-settings" class="ghost-button" type="button">Einstellungen zurücksetzen</button></p>
+</form>
+
+<h2>3. Vorschau und Download</h2>
+<p id="size-note" class="help"></p>
+<div class="previews">
+<figure>
+<img id="original-img" alt="" decoding="async">
+<figcaption>Dein Bild</figcaption>
+</figure>
+<figure>
+<img id="result-img" class="paper" alt="" decoding="async">
+<figcaption>SVG-Nachzeichnung</figcaption>
+</figure>
+</div>
+<p id="stats" class="help" aria-live="polite"></p>
+<p><a id="download" class="button-link is-disabled" aria-disabled="true">SVG herunterladen</a></p>
+<p class="help">Das SVG besteht aus gefüllten Pfaden mit der Füllregel „evenodd“. Löcher wie die Mitte eines O bleiben also offen. Die Größe ist in Pixeln angegeben; die endgültige Größe stellst du in dem Programm ein, in das du die Datei importierst.</p>
+</section>
+
+<section aria-labelledby="what-heading">
+<h2 id="what-heading">Was dieser Konverter macht</h2>
+<p>Ein JPG oder PNG ist ein Raster aus Pixeln. Ein SVG beschreibt Formen über ihre Konturen. Deshalb bleibt es in jeder Größe scharf, und Plotter- oder Lasersoftware kann den Kanten folgen. Diese Seite sucht die dunklen Flächen in deinem Bild (oder mit „Umkehren“ die hellen) und macht daraus gefüllte Formen.</p>
+<p>Das hilft bei einem Logo, das du nur als kleines JPG hast, bei einer Tuschezeichnung für einen Aufkleber, bei einer Silhouette für den Laser oder bei einem Schriftzug für eine Schablone.</p>
+</section>
+
+<section aria-labelledby="steps-heading">
+<h2 id="steps-heading">So wird die Nachzeichnung sauber</h2>
+<ol>
+<li>Achte auf starken Kontrast. Scanne die Zeichnung oder fotografiere sie gerade von oben bei gleichmäßigem Licht, ohne Schatten auf dem Papier.</li>
+<li>Verschiebe den Schwellenwert, bis dünne Linien durchgehend sind und das Papier leer bleibt.</li>
+<li>Erhöhe „Flecken entfernen“, bis der Staub weg ist. Verringere den Wert wieder, wenn echte Punkte verschwinden, zum Beispiel der Punkt auf dem i.</li>
+<li>Lass „Kurven glätten“ bei Handzeichnungen an. Bei Pixel-Art schaltest du es aus.</li>
+<li>Lade das SVG herunter, importiere es in dein Programm, stelle die echte Breite ein und schneide zuerst ein kleines Probestück.</li>
+</ol>
+</section>
+
+<section aria-labelledby="example-heading">
+<h2 id="example-heading">Beispiel: die Beispielzeichnung</h2>
+<p>Klicke auf „Mit Beispielzeichnung testen“ und probier es selbst aus. Das Bild zeigt einen Stern, einen Ring mit einem Punkt in der Mitte, einen grauen Balken und vier Staubflecken. Mit den Standardeinstellungen ergibt das 3 Formen (Stern, Ring und Punkt) und 1 Loch (das Innere des Rings). Jeder Fleck hat eine Fläche von 9 Pixeln und liegt damit unter der Grenze von 16 Pixeln, also sind alle vier weg. Der Balken fehlt, weil sein Grau heller ist als der Schwellenwert.</p>
+<p>Schieb den Schwellenwert von 128 auf 160, und der Balken erscheint als vierte Form. Oder wähle „Zwei Farben“: Dann liegt der Balken auf der grauen hinteren Ebene. Sie enthält auch eine Kopie der anderen Formen, die unter den schwarzen liegt.</p>
+<p>Schneidest du die schwarzen Formen als Schablone aus, fällt auch die weiße Fläche zwischen Ring und Punkt heraus. Sie braucht Stege, also schmale Streifen, die sie festhalten. Diese Seite setzt keine Stege. Du kannst sie in deinem Vektorprogramm zeichnen oder die App weiter unten nutzen.</p>
+</section>
+
+<section aria-labelledby="limits-heading">
+<h2 id="limits-heading">Was die Seite nicht kann</h2>
+<ul>
+<li>Sie zeichnet nur gefüllte Flächen nach. Einzelne Striche entlang der Mittellinie erzeugt sie nicht.</li>
+<li>Sie liefert eine oder zwei Farben, kein Vollfarbbild.</li>
+<li>Sie schreibt die Größe in Pixeln, nicht in Millimetern oder Zoll.</li>
+<li>Knoten bearbeiten und Schablonenstege setzen geht hier nicht.</li>
+<li>Fotos mit weichen Übergängen lassen sich schlecht nachzeichnen. Vereinfache sie vorher oder nutze nur die Silhouette.</li>
+</ul>
+</section>
+
+<section class="app-block" aria-labelledby="app-heading">
+<h2 id="app-heading">Wenn du mehr brauchst: Stencilsmith für das iPhone</h2>
+<p>Stencilsmith ist unsere App für das iPhone (ab iOS 26). Sie arbeitet mit den gleichen Bildern und kann mehr:</p>
+<ul>
+<li><strong>Echte Maße:</strong> SVG mit Breite und Höhe in Millimetern oder Zoll und ein PDF in Originalgröße, aufgeteilt auf A4 oder Letter.</li>
+<li><strong>Schablonenstege:</strong> Sie findet lose Inseln wie die Mitte eines O und setzt Stege, damit die Schablone in einem Stück bleibt.</li>
+<li><strong>Bearbeiten:</strong> Knoten und Griffe verschieben, Konturen vereinfachen und mit Ebenen arbeiten.</li>
+<li><strong>Kamera:</strong> eine Zeichnung auf Papier fotografieren, zuschneiden, geraderichten und die Perspektive korrigieren.</li>
+</ul>
+<p><strong>Kostenlos:</strong> Aufnehmen, Bereinigen, Nachzeichnen in bis zu zwei Farben, Knoten bearbeiten und Schablonenstege, dazu deine ersten drei SVG- oder PDF-Exporte. PNG-Vorschauen enthalten ein kleines Stencilsmith-Wasserzeichen.</p>
+<p><strong>Stencilsmith Pro</strong> kaufst du einmal, es ist kein Abo. Damit entfallen das Exportlimit und das Wasserzeichen im PNG, und du kannst ein Motiv in bis zu sechs Farben trennen. Die 7-tägige Testphase ist kostenlos und verlängert sich nicht automatisch. Den Preis für dein Land findest du im App Store.</p>
+<!-- app-language-note: remove when the app ships in this language -->
+<p>Die App selbst gibt es bisher nur auf Englisch.</p>
+<p><a class="store-badge" href="https://apps.apple.com/app/apple-store/id6819163438?pt=127572059&amp;ct=webtool-stencilsmith-de-202612&amp;mt=8"><span class="store-badge-label"><span class="store-badge-small">Laden im</span><span class="store-badge-big">App Store</span></span></a> <a href="../../stencilsmith/" hreflang="en">Mehr über Stencilsmith (auf Englisch)</a></p>
+</section>
+
+<section class="faq" aria-labelledby="faq-heading">
+<h2 id="faq-heading">Fragen</h2>
+<details>
+<summary>Wird mein Bild irgendwohin hochgeladen?</summary>
+<p>Nein. Die Seite liest dein Bild in deinem Browser, zeichnet es mit JavaScript auf deinem Gerät nach und speichert das SVG direkt aus dem Arbeitsspeicher. Sie enthält keinen Code zum Hochladen, und ihre Sicherheitsrichtlinie verhindert, dass sie Netzwerkverbindungen öffnet. Ist die Seite einmal geladen, funktioniert der Konverter auch offline.</p>
+</details>
+<details>
+<summary>Ist das kostenlos, und welche Grenzen gibt es?</summary>
+<p>Ja, es ist kostenlos: ohne Konto, ohne Wasserzeichen und ohne Tageslimit. Damit es schnell bleibt, werden Bilder vor dem Nachzeichnen auf 1600 Pixel an der langen Seite verkleinert. Das Ergebnis hat eine oder zwei Farben.</p>
+</details>
+<details>
+<summary>Funktioniert das SVG mit meinem Schneideplotter oder meiner Lasersoftware?</summary>
+<p>Die Datei ist ein einfaches SVG aus gefüllten Pfaden. Grafik- und Schneideprogramme, die SVG importieren, können es öffnen. Die Größe steht in Pixeln, nicht in Millimetern oder Zoll. Stelle sie also nach dem Import ein und schneide zuerst ein kleines Probestück.</p>
+</details>
+<details>
+<summary>Welche Bilder eignen sich am besten?</summary>
+<p>Motive mit starkem Kontrast: Tuschezeichnungen, Logos, Silhouetten und saubere Scans. Bei Fotos musst du meist den Schwellenwert verschieben und Flecken entfernen. Welche Dateitypen sich öffnen lassen, hängt von deinem Browser ab; JPEG, PNG, WebP und GIF funktionieren in aktuellen Browsern.</p>
+</details>
+<details>
+<summary>Sind Mittellinien oder mehr als zwei Farben möglich?</summary>
+<p>Nein. Die Seite zeichnet die Konturen gefüllter Formen in einer oder zwei Farben nach. Einzelne Striche entlang der Mittellinie erzeugt sie nicht. Für bis zu sechs Farben auf getrennten Ebenen und echte Maße ist die iPhone-App Stencilsmith gedacht.</p>
+</details>
+</section>
+
+<footer>
+<p><a href="../../" hreflang="en">MubarakLab</a> · <a href="../../stencilsmith/" hreflang="en">Stencilsmith</a></p>
+<p>Kein Tracking, keine Werbung, keine Cookies. Die Seite merkt sich deine Reglereinstellungen nur in diesem Browser; deine Bilder werden nie gespeichert.</p>
+<p>© 2026 Mubarak Almahmeed</p>
+</footer>
+</main>
+<script src="../../assets/tool-i18n.js"></script>
+<script src="../../image-to-svg/tracer.js"></script>
+<script src="../../image-to-svg/app.js"></script>
+</body>
+</html>

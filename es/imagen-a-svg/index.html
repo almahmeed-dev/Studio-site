@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<title>Convertir imagen a SVG gratis, sin subir archivos</title>
+<meta name="description" content="Convierte un JPG o PNG a SVG gratis, en tu navegador. Tu imagen nunca se sube. Elige uno o dos colores, ajusta el umbral, invierte, limpia manchas y descarga un SVG limpio de formas rellenas.">
+<meta name="apple-itunes-app" content="app-id=6819163438">
+<link rel="canonical" href="https://mubaraklabs.com/es/imagen-a-svg/">
+<link rel="alternate" hreflang="en" href="https://mubaraklabs.com/image-to-svg/">
+<link rel="alternate" hreflang="de" href="https://mubaraklabs.com/de/bild-in-svg/">
+<link rel="alternate" hreflang="fr" href="https://mubaraklabs.com/fr/image-en-svg/">
+<link rel="alternate" hreflang="es" href="https://mubaraklabs.com/es/imagen-a-svg/">
+<link rel="alternate" hreflang="pt-BR" href="https://mubaraklabs.com/pt-br/imagem-para-svg/">
+<link rel="alternate" hreflang="ja" href="https://mubaraklabs.com/ja/image-to-svg/">
+<link rel="alternate" hreflang="x-default" href="https://mubaraklabs.com/image-to-svg/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MubarakLab">
+<meta property="og:locale" content="es_LA">
+<meta property="og:title" content="Convertir imagen a SVG, sin subirla">
+<meta property="og:description" content="Convierte una imagen en un SVG vectorial en tu navegador. La imagen no sale de tu dispositivo.">
+<meta property="og:url" content="https://mubaraklabs.com/es/imagen-a-svg/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Convertir imagen a SVG, sin subirla">
+<meta name="twitter:description" content="Convierte una imagen en un SVG vectorial en tu navegador. La imagen no sale de tu dispositivo.">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../image-to-svg/image-to-svg.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Convertidor de imagen a SVG",
+  "url": "https://mubaraklabs.com/es/imagen-a-svg/",
+  "description": "Convertidor gratis que vectoriza imágenes a SVG en el navegador. La imagen se procesa en el dispositivo y nunca se sube.",
+  "inLanguage": "es",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Cualquier navegador web moderno",
+  "browserRequirements": "Requiere JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MubarakLab",
+    "url": "https://mubaraklabs.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "es",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Mi imagen se sube a algún lugar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. La página lee tu imagen con tu navegador, la vectoriza con JavaScript en tu dispositivo y guarda el SVG directamente desde la memoria. No tiene código para subir archivos, y su política de seguridad le impide abrir conexiones de red. Una vez cargada la página, el convertidor también funciona sin conexión."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Es gratis? ¿Qué límites tiene?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es gratis, sin cuenta, sin marca de agua y sin límite diario. Para que sea rápido, las imágenes se reducen a 1600 píxeles en el lado largo antes de vectorizarlas, y el resultado tiene uno o dos colores."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿El SVG funciona con mi máquina de corte o mi programa de láser?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El archivo es un SVG sencillo, hecho de trazados rellenos. Los programas de diseño y de corte que importan SVG pueden abrirlo. Su tamaño está en píxeles, no en milímetros ni pulgadas: ajústalo después de importarlo y corta primero una pieza de prueba pequeña."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué imágenes dan mejor resultado?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Las de mucho contraste: dibujos a tinta, logos, siluetas y escaneos limpios. Con las fotos casi siempre hay que mover el umbral y quitar manchas. Los tipos de archivo que se abren dependen de tu navegador; JPEG, PNG, WebP y GIF funcionan en los navegadores actuales."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puede hacer trazos de una sola línea o más de dos colores?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Sigue el contorno de formas rellenas en uno o dos colores, y no crea trazos de línea central. Para separar hasta seis colores en capas y trabajar con medidas reales, la app Stencilsmith para iPhone llega más lejos."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/json" id="tool-strings">
+{
+  "speckOff": "desactivado",
+  "threshold": "Umbral",
+  "thresholdDark": "Umbral de la capa de adelante",
+  "colorShape": "Color de la forma",
+  "colorFront": "Color de la capa de adelante",
+  "tracedName": "{name} (vectorizado)",
+  "tracedImage": "Imagen vectorizada",
+  "tracing": "Vectorizando…",
+  "traceFailed": "No se pudo vectorizar. Prueba con una imagen más pequeña o recarga la página.",
+  "shapes": {
+    "one": "{n} forma",
+    "other": "{n} formas"
+  },
+  "holes": {
+    "one": "{n} hueco",
+    "other": "{n} huecos"
+  },
+  "nodes": {
+    "one": "{n} nodo",
+    "other": "{n} nodos"
+  },
+  "resultAlt": "Vista previa del SVG de {name}: {shapes}, {holes}.",
+  "stats": "{shapes}, {holes}, {nodes} · {size} · {w} × {h} px",
+  "kb": "KB",
+  "mb": "MB",
+  "noShapes": "No se encontraron formas. Mueve el umbral o activa o desactiva “Invertir”.",
+  "ready": "El SVG está listo. Descárgalo cuando te guste cómo se ve.",
+  "notImage": "Ese archivo no es una imagen. Elige un JPEG, PNG, WebP o GIF.",
+  "cannotOpen": "Este navegador no puede abrir ese archivo. Guárdalo primero como JPEG o PNG.",
+  "opening": "Abriendo {name}…",
+  "noPixels": "Esa imagen no tiene píxeles para vectorizar.",
+  "readBlocked": "Este navegador no permitió que la página leyera la imagen.",
+  "originalAlt": "Imagen original: {name}",
+  "resized": "Se redujo de {w0} × {h0} a {w} × {h} px (límite de 1600 px en el lado largo).",
+  "fullSize": "Se vectorizó a su tamaño original, {w} × {h} px (dentro del límite de 1600 px).",
+  "fileSuffix": "-vectorizado",
+  "sampleName": "ejemplo",
+  "imageName": "imagen"
+}
+</script>
+</head>
+<body>
+<main class="wrap tool-wrap">
+<header>
+<p><a href="../../" hreflang="en">MubarakLab</a></p>
+<nav class="lang-nav" aria-label="Idioma">
+  <a href="../../image-to-svg/" lang="en" hreflang="en">English</a>
+  <a href="../../de/bild-in-svg/" lang="de" hreflang="de">Deutsch</a>
+  <a href="../../fr/image-en-svg/" lang="fr" hreflang="fr">Français</a>
+  <span lang="es" aria-current="page">Español</span>
+  <a href="../../pt-br/imagem-para-svg/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+  <a href="../../ja/image-to-svg/" lang="ja" hreflang="ja">日本語</a>
+</nav>
+<h1 class="tool-title">Convertir imagen a SVG</h1>
+<p class="tagline">Gratis, en tu navegador. <strong>Tu imagen no sale de tu dispositivo.</strong></p>
+</header>
+
+<section class="privacy-hook" aria-labelledby="hook-heading">
+<h2 id="hook-heading" class="visually-hidden">Qué pasa con tu imagen</h2>
+<p><strong>Sin subir nada.</strong> Muchos convertidores en línea envían tu archivo a un servidor. Este no. La página lee y vectoriza tu imagen en tu propio teléfono o computadora, y guarda el SVG directamente desde la memoria. No tiene código para subir archivos, y su política de seguridad le impide abrir conexiones de red. Una vez cargada, funciona incluso sin conexión.</p>
+</section>
+
+<section aria-labelledby="tool-heading">
+<h2 id="tool-heading">1. Elige una imagen</h2>
+<label id="dropzone" class="dropzone" for="file">
+<span class="dropzone-main">Elegir una imagen</span>
+<span class="dropzone-sub">o arrástrala aquí, o pégala. JPEG, PNG, WebP o GIF; las imágenes grandes se reducen a 1600 px en el lado largo.</span>
+<input id="file" class="visually-hidden" type="file" accept="image/*">
+</label>
+<p><button id="sample" class="ghost-button" type="button">Probar con un dibujo de ejemplo</button></p>
+<p id="status" class="tool-status" role="status" aria-live="polite">Todavía no hay imagen. Al elegir una no se envía nada.</p>
+</section>
+
+<section id="workspace" class="workspace" aria-labelledby="adjust-heading" aria-busy="false" hidden>
+<h2 id="adjust-heading">2. Ajusta el resultado</h2>
+<form id="controls" class="controls" novalidate>
+<fieldset class="control-group">
+<legend>Colores</legend>
+<label class="choice"><input type="radio" name="colors" value="1" checked> Un color</label>
+<label class="choice"><input type="radio" name="colors" value="2"> Dos colores</label>
+</fieldset>
+
+<div class="control">
+<label id="threshold-label" for="threshold">Umbral</label>
+<input id="threshold" type="range" min="1" max="254" step="1" value="128" aria-describedby="threshold-help">
+<output id="threshold-out" for="threshold">128</output>
+<p id="threshold-help" class="help">Los píxeles más oscuros que este valor se convierten en formas. Muévelo a la derecha para captar líneas más claras.</p>
+</div>
+
+<div id="two-color-controls" class="control" hidden>
+<label for="threshold2">Umbral de tonos medios</label>
+<input id="threshold2" type="range" min="2" max="255" step="1" value="200" aria-describedby="threshold2-help">
+<output id="threshold2-out" for="threshold2">200</output>
+<p id="threshold2-help" class="help">Con dos colores, una capa oscura queda encima de una capa de tonos medios. Los píxeles más oscuros que este valor van a la capa de atrás.</p>
+<p class="color-row"><label for="color2">Color de la capa de atrás</label> <input id="color2" type="color" value="#8a8a8a"></p>
+</div>
+
+<p class="color-row"><label id="color1-label" for="color1">Color de la forma</label> <input id="color1" type="color" value="#111111"></p>
+
+<div class="control">
+<label for="despeckle">Quitar manchas menores de</label>
+<input id="despeckle" type="range" min="0" max="400" step="1" value="16" aria-describedby="despeckle-help">
+<output id="despeckle-out" for="despeckle">16 px</output>
+<p id="despeckle-help" class="help">Limpia el polvo y rellena los huequitos con un área menor que esta, en píxeles.</p>
+</div>
+
+<p class="check-row"><label><input id="invert" type="checkbox"> Invertir (vectorizar las zonas claras)</label></p>
+<p class="check-row"><label><input id="smooth" type="checkbox" checked> Suavizar curvas (las esquinas marcadas se conservan)</label></p>
+
+<div class="control">
+<label for="detail">Detalle</label>
+<select id="detail">
+<option value="0.6">Fino (más nodos)</option>
+<option value="1" selected>Normal</option>
+<option value="2">Simple (menos nodos)</option>
+</select>
+</div>
+
+<p><button id="reset-settings" class="ghost-button" type="button">Restablecer ajustes</button></p>
+</form>
+
+<h2>3. Vista previa y descarga</h2>
+<p id="size-note" class="help"></p>
+<div class="previews">
+<figure>
+<img id="original-img" alt="" decoding="async">
+<figcaption>Tu imagen</figcaption>
+</figure>
+<figure>
+<img id="result-img" class="paper" alt="" decoding="async">
+<figcaption>Resultado SVG</figcaption>
+</figure>
+</div>
+<p id="stats" class="help" aria-live="polite"></p>
+<p><a id="download" class="button-link is-disabled" aria-disabled="true">Descargar SVG</a></p>
+<p class="help">El SVG usa trazados rellenos con la regla de relleno “evenodd”, así que los huecos, como el centro de una O, quedan abiertos. Su tamaño está en píxeles; define el tamaño final en el programa donde lo importes.</p>
+</section>
+
+<section aria-labelledby="what-heading">
+<h2 id="what-heading">Qué hace este convertidor</h2>
+<p>Un JPG o un PNG es una cuadrícula de píxeles. Un SVG describe las formas por su contorno: se ve nítido a cualquier tamaño, y un programa de corte o láser puede seguir sus bordes. Esta página busca las zonas oscuras de tu imagen (o las claras, si activas “Invertir”) y las convierte en formas rellenas.</p>
+<p>Sirve para un logo que solo tienes en un JPG pequeño, un dibujo a tinta que quieres como calcomanía, una silueta para el láser o unas letras para un esténcil.</p>
+</section>
+
+<section aria-labelledby="steps-heading">
+<h2 id="steps-heading">Cómo lograr un SVG limpio</h2>
+<ol>
+<li>Empieza con buen contraste. Escanea el dibujo o fotografíalo de frente, con luz pareja y sin sombras sobre el papel.</li>
+<li>Mueve el umbral hasta que las líneas finas se vean completas y el papel quede vacío.</li>
+<li>Aumenta “Quitar manchas” hasta que desaparezca el polvo. Redúcelo si se borran puntos de verdad, como el de una i.</li>
+<li>Deja activado “Suavizar curvas” para dibujos a mano. Desactívalo para pixel art.</li>
+<li>Descarga el SVG, impórtalo en tu programa, define el ancho real y corta primero una pieza de prueba pequeña.</li>
+</ol>
+</section>
+
+<section aria-labelledby="example-heading">
+<h2 id="example-heading">Un ejemplo paso a paso: el dibujo de muestra</h2>
+<p>Presiona “Probar con un dibujo de ejemplo” y sigue estos pasos. La imagen tiene una estrella, un aro con un punto adentro, una barra gris y cuatro manchitas de polvo. Con los ajustes iniciales, el resultado tiene 3 formas (la estrella, el aro y el punto) y 1 hueco (el interior del aro). Cada manchita ocupa 9 píxeles, menos que el límite de 16, así que las cuatro desaparecen. La barra no aparece porque su gris es más claro que el umbral.</p>
+<p>Mueve el umbral de 128 a 160 y la barra aparece como cuarta forma. O elige “Dos colores”: la barra queda en la capa gris de atrás, que también lleva una copia de las otras formas debajo de las negras.</p>
+<p>Si recortas las formas negras para hacer un esténcil, también se cae la franja blanca entre el aro y el punto. Necesita puentes, tiras delgadas que la unan al resto. Esta página no agrega puentes; puedes dibujarlos en tu programa vectorial o usar la app que aparece más abajo.</p>
+</section>
+
+<section aria-labelledby="limits-heading">
+<h2 id="limits-heading">Qué no hace</h2>
+<ul>
+<li>Solo crea formas rellenas. No hace trazos de una sola línea (línea central).</li>
+<li>Da uno o dos colores, no una imagen a todo color.</li>
+<li>Escribe el tamaño en píxeles, no en milímetros ni pulgadas.</li>
+<li>No permite editar nodos ni agregar puentes de esténcil.</li>
+<li>Las fotos con sombras suaves se vectorizan mal. Simplifícalas antes o usa solo la silueta.</li>
+</ul>
+</section>
+
+<section class="app-block" aria-labelledby="app-heading">
+<h2 id="app-heading">Si necesitas más: Stencilsmith para iPhone</h2>
+<p>Stencilsmith es nuestra app para iPhone (iOS 26 o posterior). Parte del mismo tipo de imagen y llega más lejos:</p>
+<ul>
+<li><strong>Medidas reales:</strong> SVG con su ancho y alto en milímetros o pulgadas, y un PDF a tamaño real repartido en hojas A4 o Carta.</li>
+<li><strong>Puentes de esténcil:</strong> encuentra islas sueltas, como el centro de una O, y agrega puentes para que el esténcil quede en una sola pieza.</li>
+<li><strong>Edición:</strong> mueve nodos y manejadores, simplifica contornos y trabaja por capas.</li>
+<li><strong>Cámara:</strong> fotografía un dibujo en papel y luego recorta, endereza y corrige la perspectiva.</li>
+</ul>
+<p><strong>Gratis:</strong> captura, limpieza, vectorización en hasta dos colores, edición de nodos y puentes de esténcil, además de tus primeras tres exportaciones en SVG o PDF. Las vistas previas en PNG llevan una pequeña marca de Stencilsmith.</p>
+<p><strong>Stencilsmith Pro</strong> se paga una sola vez; no es una suscripción. Quita el límite de exportación y la marca del PNG, y separa un diseño en hasta seis colores. La prueba de 7 días es gratis y no se renueva. Consulta el precio para tu país en el App Store.</p>
+<!-- app-language-note: remove when the app ships in this language -->
+<p>Por ahora, los textos dentro de la app están en inglés.</p>
+<p><a class="store-badge" href="https://apps.apple.com/app/apple-store/id6819163438?pt=127572059&amp;ct=webtool-stencilsmith-es-202612&amp;mt=8"><span class="store-badge-label"><span class="store-badge-small">Descárgalo en el</span><span class="store-badge-big">App Store</span></span></a> <a href="../../stencilsmith/" hreflang="en">Más sobre Stencilsmith (en inglés)</a></p>
+</section>
+
+<section class="faq" aria-labelledby="faq-heading">
+<h2 id="faq-heading">Preguntas</h2>
+<details>
+<summary>¿Mi imagen se sube a algún lugar?</summary>
+<p>No. La página lee tu imagen con tu navegador, la vectoriza con JavaScript en tu dispositivo y guarda el SVG directamente desde la memoria. No tiene código para subir archivos, y su política de seguridad le impide abrir conexiones de red. Una vez cargada la página, el convertidor también funciona sin conexión.</p>
+</details>
+<details>
+<summary>¿Es gratis? ¿Qué límites tiene?</summary>
+<p>Es gratis, sin cuenta, sin marca de agua y sin límite diario. Para que sea rápido, las imágenes se reducen a 1600 píxeles en el lado largo antes de vectorizarlas, y el resultado tiene uno o dos colores.</p>
+</details>
+<details>
+<summary>¿El SVG funciona con mi máquina de corte o mi programa de láser?</summary>
+<p>El archivo es un SVG sencillo, hecho de trazados rellenos. Los programas de diseño y de corte que importan SVG pueden abrirlo. Su tamaño está en píxeles, no en milímetros ni pulgadas: ajústalo después de importarlo y corta primero una pieza de prueba pequeña.</p>
+</details>
+<details>
+<summary>¿Qué imágenes dan mejor resultado?</summary>
+<p>Las de mucho contraste: dibujos a tinta, logos, siluetas y escaneos limpios. Con las fotos casi siempre hay que mover el umbral y quitar manchas. Los tipos de archivo que se abren dependen de tu navegador; JPEG, PNG, WebP y GIF funcionan en los navegadores actuales.</p>
+</details>
+<details>
+<summary>¿Puede hacer trazos de una sola línea o más de dos colores?</summary>
+<p>No. Sigue el contorno de formas rellenas en uno o dos colores, y no crea trazos de línea central. Para separar hasta seis colores en capas y trabajar con medidas reales, la app Stencilsmith para iPhone llega más lejos.</p>
+</details>
+</section>
+
+<footer>
+<p><a href="../../" hreflang="en">MubarakLab</a> · <a href="../../stencilsmith/" hreflang="en">Stencilsmith</a></p>
+<p>Sin analítica, anuncios ni cookies. La página recuerda tus ajustes solo en este navegador; tus imágenes nunca se guardan.</p>
+<p>© 2026 Mubarak Almahmeed</p>
+</footer>
+</main>
+<script src="../../assets/tool-i18n.js"></script>
+<script src="../../image-to-svg/tracer.js"></script>
+<script src="../../image-to-svg/app.js"></script>
+</body>
+</html>
