@@ -3,18 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A native routine guide for iPhone and Apple Watch. Know your next step, keep your deadline in view, and finish each step explicitly.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="NextStep is a visual routine timer and step-by-step schedule you follow on iPhone or Apple Watch. One step at a time, each with a countdown, and a finish-by time if you set one.">
   <meta name="color-scheme" content="light dark">
   <title>NextStep: Visual Routine Timer for iPhone and Apple Watch</title>
   <meta name="apple-itunes-app" content="app-id=6810808264">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MubarakLab">
   <meta property="og:title" content="NextStep: Visual Routine Timer for iPhone and Apple Watch">
-  <meta property="og:description" content="A native routine guide for iPhone and Apple Watch. Know your next step, keep your deadline in view, and finish each step explicitly.">
+  <meta property="og:description" content="NextStep is a visual routine timer and step-by-step schedule you follow on iPhone or Apple Watch. One step at a time, each with a countdown, and a finish-by time if you set one.">
   <meta property="og:url" content="https://mubaraklabs.com/nextstep/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="NextStep: Visual Routine Timer for iPhone and Apple Watch">
-  <meta name="twitter:description" content="A native routine guide for iPhone and Apple Watch. Know your next step, keep your deadline in view, and finish each step explicitly.">
+  <meta name="twitter:description" content="NextStep is a visual routine timer and step-by-step schedule you follow on iPhone or Apple Watch. One step at a time, each with a countdown, and a finish-by time if you set one.">
   <link rel="canonical" href="https://mubaraklabs.com/nextstep/">
   <link rel="stylesheet" href="../styles.css">
   <!-- ZC-WEB:ld -->
@@ -24,11 +26,11 @@
   "@type": "MobileApplication",
   "name": "NextStep: Visual Routine Timer",
   "url": "https://mubaraklabs.com/nextstep/",
-  "description": "NextStep is a visual routine timer for iPhone and Apple Watch. Each step counts down its own estimate and waits for you to tap Done, while your finish-by time stays in view. Two saved routines are free; NextStep Pro is available monthly, annually or as a lifetime purchase.",
+  "description": "NextStep is a visual routine timer and step-by-step schedule you follow on iPhone or Apple Watch. Each step counts down its own time and waits for you to tap Done. Set a finish-by time and it shows whether you are on track. Two saved routines are free; NextStep Pro is sold monthly, yearly or as a lifetime purchase.",
   "applicationCategory": "ProductivityApplication",
   "operatingSystem": "iOS 17 or later; watchOS 10 or later for the Apple Watch app",
-  "softwareVersion": "1.1",
-  "dateModified": "2026-10-17",
+  "softwareVersion": "1.1.2",
+  "dateModified": "2026-12-17",
   "inLanguage": [
     "en"
   ],
@@ -55,37 +57,54 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
+  "inLanguage": "en",
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What is NextStep?",
+      "name": "Does NextStep run on Apple Watch without the iPhone?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A routine timer for iPhone and Apple Watch. It shows one step on screen with your finish-by time beside it, so getting ready, heading out or winding down becomes a short run of steps."
+        "text": "Yes. The Watch app runs the routines saved on it by itself, and you can create a routine on the Watch too. A routine you make on the iPhone has to reach the Watch first, so open NextStep on both while they are together. Buying Pro and Break a task into steps need the iPhone."
       }
     },
     {
       "@type": "Question",
-      "name": "Does a step move on by itself when its time runs out?",
+      "name": "Does it show one step at a time?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. When the countdown reaches zero, NextStep shows overtime and keeps the same step active until you tap Done. Done, Skip, Pause, Add 1 minute and End are always your call."
+        "text": "Yes. While a routine runs, the screen shows the current step, its time left and a Done button. The whole list is there when you want it, under Queue & instructions."
       }
     },
     {
       "@type": "Question",
-      "name": "What is included without Pro?",
+      "name": "Can I set a finish-by time?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Two saved routines that you can run as often as you like, routine editing, reminders, widgets, the Live Activity, the Start routine control, the last seven days of history, estimate suggestions, file export and import, three tries of Break a task into steps and a 45-second demo run."
+        "text": "Yes. Save one with the routine, or set it just for today when you start. NextStep compares it with your estimated finish and tells you whether you are on track or running late. Pausing or adding a minute doesn't move it."
       }
     },
     {
       "@type": "Question",
-      "name": "What does NextStep Pro add, and how is it sold?",
+      "name": "What happens when a step's time runs out?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No two-routine limit, full history with planned-versus-actual time comparisons, extra ready-made programs, unlimited Break a task into steps, and Watch complications for people who first installed version 1.1 or later. Pro is sold as a monthly subscription, an annual subscription or a one-time lifetime unlock; Apple shows the price for your region before you confirm."
+        "text": "The step stays where it is. NextStep shows how far over you are and waits for you to tap Done or skip the step. You can also turn on an alert for the end of each step."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Two saved routines, run as often as you like on iPhone and Apple Watch. Also free: editing, reminders, widgets, the Live Activity, the Start routine control, the last seven days of history, suggested step times, file export and import, three uses of Break a task into steps, and a 45-second demo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Pro add?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "More than two saved routines, your full history with planned and actual times, ready-made programs, and Break a task into steps without a limit. Pro also includes Watch complications if you first installed NextStep at version 1.1 or later; people who used it before have them free. Pro is sold monthly, yearly or as a one-time lifetime purchase. See the App Store for the price in your country."
       }
     },
     {
@@ -93,15 +112,7 @@
       "name": "What happens to my routines if Pro ends?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Every routine you made stays available to view, edit and run. Older history stays stored and exportable. A paywall never interrupts a routine in progress."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does the Apple Watch app need my iPhone nearby?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. The Apple Watch app runs saved routines by itself, and the two catch up when they reconnect."
+        "text": "Every routine you made stays available to view, edit and run. Older history stays stored, and you can export it. A purchase screen never interrupts a running routine."
       }
     },
     {
@@ -109,15 +120,15 @@
       "name": "How does Break a task into steps work? Does it use AI?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Type a task and NextStep suggests steps and times. Common tasks use NextStep's own templates; on iPhones with Apple Intelligence, Apple's on-device model helps with the rest. Nothing is sent to an outside AI service, and you check every step before it is added."
+        "text": "On iPhone, type a task and NextStep suggests steps and times. Common tasks use its own templates. For the rest, iPhones with Apple Intelligence use Apple's model on the iPhone itself. Nothing goes to an outside AI service, and you check every step before it is added."
       }
     },
     {
       "@type": "Question",
-      "name": "Will a reminder start a routine automatically?",
+      "name": "Will a reminder start a routine by itself?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. A reminder nudges you at the time you pick; you start the routine. Delivery depends on notification permissions, Focus and your device."
+        "text": "No. A reminder arrives at the time you pick, and you start the routine. Delivery depends on your notification and Focus settings."
       }
     },
     {
@@ -125,7 +136,7 @@
       "name": "Can I use NextStep without opening the app?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The Home Screen widget and the Live Activity have a Done button for the current step. A Start routine control works from Control Center, the Lock Screen or the Action button, and Siri and Shortcuts can mark a step done, skip it or tell you what's next. Some of these need a recent iOS version or supported hardware."
+        "text": "On iPhone, the Home Screen widget and the Live Activity have a Done button for the current step. Siri and Shortcuts can mark a step done, skip it or tell you what's next. Some of these need a recent version of iOS."
       }
     },
     {
@@ -133,7 +144,7 @@
       "name": "Do I need an account?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. There is no NextStep account. Routines and history stay on the devices that run them, and you can export a file whenever you want a copy."
+        "text": "No. Your routines and history stay on the devices that run them, and you can export a file whenever you want a copy."
       }
     }
   ]
@@ -149,16 +160,25 @@
     </header>
     <section>
       <p class="tagline">Know your next step. Leave on time.</p>
-      <p>NextStep guides you through everyday routines on iPhone and Apple Watch, one clear step at a time. Keep your finish-by time in view while you get ready, pack your bag, or wind down.</p>
+      <p>NextStep is a visual routine timer and step-by-step schedule you follow on iPhone or Apple Watch. It takes you through a morning, an outing or a wind-down one step at a time, with a countdown for each step and, if you set one, a finish-by time for the whole routine. At zero, nothing jumps ahead: the step waits for you to tap Done.</p>
       <p><strong>Available on the App Store for iPhone and Apple Watch.</strong></p>
-      <p><a class="store-badge" style="display:inline-block;margin:0.5rem 0;padding:0.45rem 1.1rem 0.5rem;background:#000;color:#fff;border:1px solid #a6a6a6;border-radius:10px;text-decoration:none;line-height:1.1" href="https://apps.apple.com/app/id6810808264?pt=127572059&amp;ct=site-nextstep&amp;mt=8"><span class="store-badge-label" style="display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;color:#fff"><span class="store-badge-small" style="font-size:0.7rem;letter-spacing:0.01em">Download on the</span><span class="store-badge-big" style="font-size:1.35rem;font-weight:600;letter-spacing:-0.01em">App Store</span></span></a></p>
+      <p><a class="store-badge" href="https://apps.apple.com/app/id6810808264?pt=127572059&amp;ct=site-nextstep&amp;mt=8"><span class="store-badge-label"><span class="store-badge-small">Download on the</span><span class="store-badge-big">App Store</span></span></a></p>
+
+      <h2>Who it&rsquo;s for</h2>
+      <p>People who would rather see the next step than a long list, including people with ADHD or time blindness who plan in small, timed steps. It&rsquo;s a planning tool, not medical advice.</p>
+
+      <h2>Guide and calculator</h2>
+      <ul>
+        <li><a href="apple-watch-morning-routine/">Run a morning routine from Apple Watch</a>: each screen and button, from setting up to finishing.</li>
+        <li><a href="../getting-ready-calculator/">What time should I start getting ready?</a> A free calculator that works in any browser and prints your plan.</li>
+      </ul>
 
       <h2>A routine that follows your lead</h2>
       <ul>
         <li>Create a routine with step durations, instructions and optional steps, or customize a starter.</li>
         <li>Tap Done when you finish. Reaching zero shows overtime and keeps the same step active.</li>
         <li>Pause, resume or add step time while your finish-by deadline stays fixed. Change the deadline only when you choose to.</li>
-        <li>Review a catch-up suggestion before skipping any optional future steps.</li>
+        <li>If you are running late, see which optional steps you could skip and the minutes each would save. Nothing is skipped until you confirm.</li>
         <li>Run saved routines independently on Apple Watch. Paired devices exchange updates when a connection is available.</li>
         <li>Type a task and review suggested steps before they join a routine. Steps come from NextStep&rsquo;s own rules on your iPhone, and from Apple&rsquo;s on-device model only for tasks they do not cover, where it is available.</li>
       </ul>
@@ -168,7 +188,7 @@
 
       <h2>Free and Pro</h2>
       <p>Free includes two saved routines, unlimited starts, routine editing, reminders, essential widgets, seven-day history viewing, local duration suggestions, data export/import and three tries of Break a task into steps. NextStep Pro adds more saved routines, full history views, advanced time comparisons, additional routine collections and unlimited Break a task into steps. For a first install of version 1.1 or later, Pro also includes Watch complications; people who used NextStep before keep them free.</p>
-      <p>Existing routines remain available to run and edit if Pro ends. Older history stays stored and exportable. Purchase screens never interrupt an active routine. Available monthly, annual or one-time lifetime offers and their current prices are shown by Apple before purchase.</p>
+      <p>Existing routines remain available to run and edit if Pro ends. Older history stays stored and exportable. Purchase screens never interrupt an active routine. See the App Store for the price in your country.</p>
 
       <h2>Your routine stays yours</h2>
       <p>No NextStep account, advertising, third-party analytics or external AI service is required, and the task you type to break into steps stays on your iPhone. Routines and history are stored on your devices; paired sync and files you choose to share can transfer that content. Read the <a href="../privacy/nextstep/">privacy policy</a> for the details.</p>
@@ -180,10 +200,10 @@
       <h2 id="nextstep-facts">At a glance</h2>
       <dl class="facts">
         <dt>App Store name</dt><dd>NextStep: Visual Routine Timer</dd>
-        <dt>Price</dt><dd>Free to download. NextStep Pro: monthly, annual or one-time lifetime.</dd>
+        <dt>Price</dt><dd>Free to download. NextStep Pro is optional: monthly, yearly or one-time lifetime. See the App Store for the price in your country.</dd>
         <dt>Requires</dt><dd>iPhone with iOS 17 or later; Apple Watch app needs watchOS 10 or later</dd>
         <dt>Language</dt><dd>English</dd>
-        <dt>Current version</dt><dd>1.1 (17 October 2026)</dd>
+        <dt>Current version</dt><dd>1.1.2 (17 December 2026)</dd>
         <dt>App Privacy label</dt><dd>Data Not Collected</dd>
         <dt>Developer</dt><dd>Mubarak Almahmeed (MubarakLab), Bahrain</dd>
         <dt>App Store</dt><dd><a href="https://apps.apple.com/app/id6810808264?pt=127572059&amp;ct=site-nextstep-facts&amp;mt=8">NextStep: Visual Routine Timer</a> (ID 6810808264)</dd>
@@ -192,51 +212,55 @@
     <section class="faq" aria-labelledby="nextstep-faq">
       <h2 id="nextstep-faq">Questions people ask</h2>
       <details>
-        <summary>What is NextStep?</summary>
-        <p>A routine timer for iPhone and Apple Watch. It shows one step on screen with your finish-by time beside it, so getting ready, heading out or winding down becomes a short run of steps.</p>
+        <summary>Does NextStep run on Apple Watch without the iPhone?</summary>
+        <p>Yes. The Watch app runs the routines saved on it by itself, and you can create a routine on the Watch too. A routine you make on the iPhone has to reach the Watch first, so open NextStep on both while they are together. Buying Pro and Break a task into steps need the iPhone.</p>
       </details>
       <details>
-        <summary>Does a step move on by itself when its time runs out?</summary>
-        <p>No. When the countdown reaches zero, NextStep shows overtime and keeps the same step active until you tap Done. Done, Skip, Pause, Add 1 minute and End are always your call.</p>
+        <summary>Does it show one step at a time?</summary>
+        <p>Yes. While a routine runs, the screen shows the current step, its time left and a Done button. The whole list is there when you want it, under Queue &amp; instructions.</p>
       </details>
       <details>
-        <summary>What is included without Pro?</summary>
-        <p>Two saved routines that you can run as often as you like, routine editing, reminders, widgets, the Live Activity, the Start routine control, the last seven days of history, estimate suggestions, file export and import, three tries of Break a task into steps and a 45-second demo run.</p>
+        <summary>Can I set a finish-by time?</summary>
+        <p>Yes. Save one with the routine, or set it just for today when you start. NextStep compares it with your estimated finish and tells you whether you are on track or running late. Pausing or adding a minute doesn't move it.</p>
       </details>
       <details>
-        <summary>What does NextStep Pro add, and how is it sold?</summary>
-        <p>No two-routine limit, full history with planned-versus-actual time comparisons, extra ready-made programs, unlimited Break a task into steps, and Watch complications for people who first installed version 1.1 or later. Pro is sold as a monthly subscription, an annual subscription or a one-time lifetime unlock; Apple shows the price for your region before you confirm.</p>
+        <summary>What happens when a step's time runs out?</summary>
+        <p>The step stays where it is. NextStep shows how far over you are and waits for you to tap Done or skip the step. You can also turn on an alert for the end of each step.</p>
+      </details>
+      <details>
+        <summary>What is free?</summary>
+        <p>Two saved routines, run as often as you like on iPhone and Apple Watch. Also free: editing, reminders, widgets, the Live Activity, the Start routine control, the last seven days of history, suggested step times, file export and import, three uses of Break a task into steps, and a 45-second demo.</p>
+      </details>
+      <details>
+        <summary>What does Pro add?</summary>
+        <p>More than two saved routines, your full history with planned and actual times, ready-made programs, and Break a task into steps without a limit. Pro also includes Watch complications if you first installed NextStep at version 1.1 or later; people who used it before have them free. Pro is sold monthly, yearly or as a one-time lifetime purchase. See the App Store for the price in your country.</p>
       </details>
       <details>
         <summary>What happens to my routines if Pro ends?</summary>
-        <p>Every routine you made stays available to view, edit and run. Older history stays stored and exportable. A paywall never interrupts a routine in progress.</p>
-      </details>
-      <details>
-        <summary>Does the Apple Watch app need my iPhone nearby?</summary>
-        <p>No. The Apple Watch app runs saved routines by itself, and the two catch up when they reconnect.</p>
+        <p>Every routine you made stays available to view, edit and run. Older history stays stored, and you can export it. A purchase screen never interrupts a running routine.</p>
       </details>
       <details>
         <summary>How does Break a task into steps work? Does it use AI?</summary>
-        <p>Type a task and NextStep suggests steps and times. Common tasks use NextStep's own templates; on iPhones with Apple Intelligence, Apple's on-device model helps with the rest. Nothing is sent to an outside AI service, and you check every step before it is added.</p>
+        <p>On iPhone, type a task and NextStep suggests steps and times. Common tasks use its own templates. For the rest, iPhones with Apple Intelligence use Apple's model on the iPhone itself. Nothing goes to an outside AI service, and you check every step before it is added.</p>
       </details>
       <details>
-        <summary>Will a reminder start a routine automatically?</summary>
-        <p>No. A reminder nudges you at the time you pick; you start the routine. Delivery depends on notification permissions, Focus and your device.</p>
+        <summary>Will a reminder start a routine by itself?</summary>
+        <p>No. A reminder arrives at the time you pick, and you start the routine. Delivery depends on your notification and Focus settings.</p>
       </details>
       <details>
         <summary>Can I use NextStep without opening the app?</summary>
-        <p>The Home Screen widget and the Live Activity have a Done button for the current step. A Start routine control works from Control Center, the Lock Screen or the Action button, and Siri and Shortcuts can mark a step done, skip it or tell you what's next. Some of these need a recent iOS version or supported hardware.</p>
+        <p>On iPhone, the Home Screen widget and the Live Activity have a Done button for the current step. Siri and Shortcuts can mark a step done, skip it or tell you what's next. Some of these need a recent version of iOS.</p>
       </details>
       <details>
         <summary>Do I need an account?</summary>
-        <p>No. There is no NextStep account. Routines and history stay on the devices that run them, and you can export a file whenever you want a copy.</p>
+        <p>No. Your routines and history stay on the devices that run them, and you can export a file whenever you want a copy.</p>
       </details>
     </section>
     <section aria-labelledby="nextstep-compare">
       <h2 id="nextstep-compare">NextStep next to other routine tools</h2>
       <p>Plenty of tools can time a morning. These are the usual ones and where NextStep differs.</p>
       <dl class="compare">
-        <dt>The Clock app's timers and alarms</dt><dd>One countdown at a time. NextStep chains steps, keeps a finish-by time in view and waits for you to finish each step.</dd>
+        <dt>Ordinary timers and alarms</dt><dd>One countdown at a time. NextStep chains steps, keeps a finish-by time in view and waits for you to finish each step.</dd>
         <dt>To-do and checklist apps</dt><dd>They track what to do, not how long each step takes in order. NextStep times each step and shows what a pause or extra minute does to your finish time.</dd>
         <dt>Calendars</dt><dd>Good for blocks of time across the day. NextStep is for the minutes inside one routine.</dd>
         <dt>Other visual schedule and routine apps</dt><dd>Many cover similar ground. NextStep's focus is a fixed deadline you can see, a standalone Apple Watch app, step times that learn from your own runs, and no account.</dd>
@@ -246,6 +270,8 @@
     <section aria-labelledby="nextstep-changes">
       <h2 id="nextstep-changes">Changelog</h2>
       <dl class="changelog">
+        <dt>1.1.2 <span>· 17 December 2026</span></dt><dd>New App Store text. The app works the same as 1.1.1.</dd>
+        <dt>1.1.1 <span>· 16 December 2026</span></dt><dd>Fixes crashes: when you tap a step alert, and when iPhone and Apple Watch can't reach each other during a routine. Reopening NextStep during a routine takes you back to your step and its time.</dd>
         <dt>1.1 <span>· 17 October 2026</span></dt><dd>Five-step setup for new installs; Break a task into steps (three free tries, then Pro); Done from the widget and the Live Activity; a Start routine control for Control Center, the Lock Screen and the Action button; Siri, Shortcuts and Spotlight; clearer VoiceOver labels and large-text layouts. Watch complications are part of Pro for first installs of 1.1 or later; earlier users keep them free.</dd>
         <dt>1.0 <span>· 22 September 2026</span></dt><dd>First release for iPhone and Apple Watch.</dd>
       </dl>

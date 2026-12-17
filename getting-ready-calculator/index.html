@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>What Time Should I Start Getting Ready? Free Calculator · MubarakLab</title>
+  <meta name="description" content="List what you need to do and when you must be finished. This free calculator works back to your start time and gives a clock time for every step. Runs in your browser, with a print view.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-itunes-app" content="app-id=6810808264">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MubarakLab">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="What time should I start getting ready?">
+  <meta property="og:description" content="Enter your steps and the time you must be finished. Get your start time and a clock time for every step.">
+  <meta property="og:url" content="https://mubaraklabs.com/getting-ready-calculator/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="What time should I start getting ready?">
+  <meta name="twitter:description" content="Enter your steps and the time you must be finished. Get your start time and a clock time for every step.">
+  <link rel="canonical" href="https://mubaraklabs.com/getting-ready-calculator/">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../plywood-cut-list/cut-list.css">
+  <link rel="stylesheet" href="getting-ready.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Getting ready calculator",
+  "url": "https://mubaraklabs.com/getting-ready-calculator/",
+  "description": "A free calculator that works back from the time you must be finished. Enter up to 30 steps with minutes and optional spare time, and get a start time, a clock time for each step and a printable list. It runs in the browser and uploads nothing.",
+  "inLanguage": "en",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MubarakLab",
+    "url": "https://mubaraklabs.com/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I finish after midnight?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Put in the finish time, for example 12:30 AM, and the plan starts the day before if it needs to. Times after midnight are marked “next day”."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why won't it show a start time while a step has no minutes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Leaving that step out would give you a start time that is too late, so the page waits until every named step has its minutes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many steps can I add?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Up to 30, with up to 600 minutes each. Steps and spare time together can fill up to 24 hours."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it know when the clocks change?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. On the night the clocks go forward or back, check a plan that runs through the change yourself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my steps uploaded or saved anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are not uploaded. The page does its sums in this tab and makes no network requests after it loads. Your last entries are kept in this browser so they are there next time; clearing your browser data removes them."
+      }
+    }
+  ]
+}
+  </script>
+  <script src="schedule.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body class="cutlist-site ready-site">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main" class="wrap ready-wrap" tabindex="-1">
+    <header class="no-print">
+      <p><a href="../">MubarakLab</a></p>
+      <h1>What time should I start getting ready?</h1>
+      <p>Enter what you need to do and when you must be finished, and this page works back to the time you should start.</p>
+      <p>It is free and needs no sign-up. Your steps stay in this browser.</p>
+    </header>
+
+    <form id="ready-form" class="no-print" novalidate>
+      <fieldset class="cl-fieldset">
+        <legend>Finish time</legend>
+        <div class="cl-grid">
+          <div class="cl-field">
+            <label class="cl-label" for="finish">I need to be finished by</label>
+            <input id="finish" type="time" required aria-describedby="finish-hint">
+            <p class="cl-hint" id="finish-hint">The time you walk out of the door, or the time you want to be in bed.</p>
+          </div>
+          <div class="cl-field">
+            <label class="cl-label" for="buffer">Spare minutes (optional)</label>
+            <input id="buffer" type="text" inputmode="numeric" autocomplete="off" aria-describedby="buffer-hint">
+            <p class="cl-hint" id="buffer-hint">Time left over at the end, for lost keys and other surprises.</p>
+          </div>
+          <div class="cl-field">
+            <span class="cl-label" id="clock-label">Show times as</span>
+            <div class="cl-segment" role="radiogroup" aria-labelledby="clock-label">
+              <label><input type="radio" name="clock" value="12"> 8:20 AM</label>
+              <label><input type="radio" name="clock" value="24"> 08:20</label>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="cl-fieldset">
+        <legend>Steps <span class="cl-count" id="step-count"></span></legend>
+        <p class="cl-hint">In the order you do them, with whole minutes for each.</p>
+        <ol id="step-list" class="gr-list"></ol>
+        <div class="cl-actions">
+          <button type="button" id="add-step" class="cl-btn">Add step</button>
+          <button type="button" id="load-example" class="cl-btn cl-btn-quiet">Load the example</button>
+          <button type="button" id="clear-steps" class="cl-btn cl-btn-quiet">Clear steps</button>
+        </div>
+      </fieldset>
+
+      <div class="cl-actions">
+        <button type="submit" class="cl-btn cl-btn-primary">Work out my start time</button>
+        <button type="button" id="print-btn" class="cl-btn">Print the plan</button>
+      </div>
+      <p id="form-status" class="cl-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <section id="results" class="cl-results" aria-labelledby="results-heading">
+      <h2 id="results-heading" tabindex="-1">Your plan</h2>
+      <p id="start-line" class="gr-start" hidden></p>
+      <p id="plan-detail" hidden></p>
+      <p id="plan-empty" class="cl-empty">Your start time will appear here once every step has its minutes.</p>
+      <table id="plan-table" class="cl-table gr-table" hidden></table>
+      <p class="print-only">Made with the free calculator at mubaraklabs.com/getting-ready-calculator/</p>
+    </section>
+
+    <section class="no-print" aria-labelledby="example-heading">
+      <h2 id="example-heading">An example</h2>
+      <p>You have to leave at 8:20 AM. Shower 10 minutes, get dressed 8, breakfast 15, brush teeth 3, pack your bag 5, shoes and coat 4. That is 45 minutes. With 5 spare minutes, you start at 7:30 AM and breakfast begins at 7:48 AM.</p>
+      <p>If breakfast hasn&rsquo;t started by 7:48, you know then that you are running late, while there is still time to make it shorter.</p>
+    </section>
+
+    <section class="no-print" aria-labelledby="minutes-heading">
+      <h2 id="minutes-heading">Getting the minutes right</h2>
+      <ul>
+        <li>Time yourself once on an ordinary day. Use that number, even if it is longer than you expected.</li>
+        <li>Give small jobs their own step. Finding your keys, filling a bottle and putting on shoes all take minutes.</li>
+        <li>Set the finish time to when you leave, not when you arrive. Travel is separate, or add it as the last step.</li>
+        <li>Put anything you could skip near the end, so you can drop it if you are late.</li>
+      </ul>
+    </section>
+
+    <section class="card cl-funnel no-print" aria-labelledby="funnel-heading">
+      <h2 id="funnel-heading">To follow the steps as you go: NextStep</h2>
+      <p>This page tells you when to start. NextStep, our routine timer for iPhone and Apple Watch, takes you through the steps. It shows one step with its time left, and your estimated finish next to your finish-by time. At zero it waits for you to tap Done.</p>
+      <p>Two saved routines are free, and you can run them as often as you like. NextStep Pro is optional; see the App Store for the price in your country.</p>
+      <p><a class="store-badge" href="https://apps.apple.com/app/id6810808264?pt=127572059&amp;ct=web-nextstep-start-202612&amp;mt=8"><span class="store-badge-label"><span class="store-badge-small">Download NextStep on the</span><span class="store-badge-big">App Store</span></span></a></p>
+      <p><a href="../nextstep/">More about NextStep</a> &middot; <a href="../nextstep/apple-watch-morning-routine/">Run a morning routine from Apple Watch</a></p>
+    </section>
+
+    <section class="faq no-print" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Questions</h2>
+      <details>
+        <summary>Can I finish after midnight?</summary>
+        <p>Yes. Put in the finish time, for example 12:30 AM, and the plan starts the day before if it needs to. Times after midnight are marked “next day”.</p>
+      </details>
+      <details>
+        <summary>Why won't it show a start time while a step has no minutes?</summary>
+        <p>Leaving that step out would give you a start time that is too late, so the page waits until every named step has its minutes.</p>
+      </details>
+      <details>
+        <summary>How many steps can I add?</summary>
+        <p>Up to 30, with up to 600 minutes each. Steps and spare time together can fill up to 24 hours.</p>
+      </details>
+      <details>
+        <summary>Does it know when the clocks change?</summary>
+        <p>No. On the night the clocks go forward or back, check a plan that runs through the change yourself.</p>
+      </details>
+      <details>
+        <summary>Are my steps uploaded or saved anywhere?</summary>
+        <p>They are not uploaded. The page does its sums in this tab and makes no network requests after it loads. Your last entries are kept in this browser so they are there next time; clearing your browser data removes them.</p>
+      </details>
+    </section>
+
+    <footer class="no-print">
+      <nav class="site-nav" aria-label="Footer"><a href="../">MubarakLab</a><a href="../nextstep/">NextStep</a></nav>
+      <p>&copy; 2026 Mubarak Almahmeed &middot; MubarakLab</p>
+    </footer>
+  </main>
+
+  <template id="step-row">
+    <li>
+      <span class="gr-num" aria-hidden="true"></span>
+      <input class="gr-step-name" data-field="name" type="text" maxlength="80" autocomplete="off" placeholder="What to do">
+      <input class="gr-step-min" data-field="minutes" type="text" inputmode="numeric" autocomplete="off">
+      <span class="gr-unit" aria-hidden="true">min</span>
+      <button type="button" class="gr-icon" data-action="up">↑</button>
+      <button type="button" class="gr-icon" data-action="down">↓</button>
+      <button type="button" class="gr-icon" data-action="remove">✕</button>
+    </li>
+  </template>
+</body>
+</html>
